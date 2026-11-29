@@ -859,11 +859,14 @@ body.slide-is-dark .reveal .progress span {
 }
 
 .demo-controls-bar {
+  position: absolute;
+  top: 179px;
+  right: 56px;
+  width: 642px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  position: relative;
   z-index: 12;
 }
 

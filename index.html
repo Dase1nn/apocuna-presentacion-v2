@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
-  <link rel="stylesheet" href="css/apocuna-editorial.css?v=7" />
+  <link rel="stylesheet" href="css/apocuna-editorial.css?v=8" />
 </head>
 <body class="slide-is-light">
   <div class="reveal">
@@ -348,39 +348,7 @@
             </div>
 
             <div class="demo-workspace anim-support">
-              <div class="demo-controls-bar">
-                <div class="clip-tabs-shell" id="theme-tabs" role="tablist" aria-label="Selector de tema en vivo">
-                  <div class="clip-tabs-row">
-                    <button type="button" class="clip-tab-btn" role="tab" data-theme-mode="auto" aria-selected="true">
-                      <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                      Auto
-                    </button>
-                    <button type="button" class="clip-tab-btn" role="tab" data-theme-mode="paper" aria-selected="false">
-                      <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
-                      Papel Kené
-                    </button>
-                    <button type="button" class="clip-tab-btn" role="tab" data-theme-mode="obsidian" aria-selected="false">
-                      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                      Tinta Amazónica
-                    </button>
-                  </div>
-                  <div class="clip-tabs-overlay" id="theme-tabs-overlay" aria-hidden="true">
-                    <span class="clip-tab-clone">
-                      <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                      Auto
-                    </span>
-                    <span class="clip-tab-clone">
-                      <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
-                      Papel Kené
-                    </span>
-                    <span class="clip-tab-clone">
-                      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                      Tinta Amazónica
-                    </span>
-                  </div>
-                </div>
-                <span id="theme-readout-label" class="theme-readout-label">Sincronizado con sistema</span>
-              </div>
+              <div class="demo-controls-spacer" aria-hidden="true"></div>
 
               <div class="theme-preview-box" id="apocuna-preview-box" data-demo-theme="paper">
                 <div class="pv-head">
@@ -416,6 +384,41 @@
                 <span>Transición calibrada en luz y oscuridad</span>
               </div>
             </div>
+          </div>
+
+          <!-- Selector flotante siempre accesible encima de ambas capas -->
+          <div class="demo-controls-bar">
+            <div class="clip-tabs-shell" id="theme-tabs" role="tablist" aria-label="Selector de tema en vivo">
+              <div class="clip-tabs-row">
+                <button type="button" class="clip-tab-btn" role="tab" data-theme-mode="auto" aria-selected="true">
+                  <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  Auto
+                </button>
+                <button type="button" class="clip-tab-btn" role="tab" data-theme-mode="paper" aria-selected="false">
+                  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+                  Papel Kené
+                </button>
+                <button type="button" class="clip-tab-btn" role="tab" data-theme-mode="obsidian" aria-selected="false">
+                  <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  Tinta Amazónica
+                </button>
+              </div>
+              <div class="clip-tabs-overlay" id="theme-tabs-overlay" aria-hidden="true">
+                <span class="clip-tab-clone">
+                  <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  Auto
+                </span>
+                <span class="clip-tab-clone">
+                  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+                  Papel Kené
+                </span>
+                <span class="clip-tab-clone">
+                  <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  Tinta Amazónica
+                </span>
+              </div>
+            </div>
+            <span id="theme-readout-label" class="theme-readout-label">Sincronizado con sistema</span>
           </div>
 
           <!-- Halo húmedo de tinta expandiéndose delante del tinte amazónico -->
@@ -1282,6 +1285,6 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
   <script src="js/vendor/anime.umd.min.js"></script>
-  <script src="js/apocuna-motion.js?v=7"></script>
+  <script src="js/apocuna-motion.js?v=8"></script>
 </body>
 </html>

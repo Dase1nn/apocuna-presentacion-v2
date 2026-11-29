@@ -339,7 +339,7 @@
 
     var resolved = mode === "auto" ? getSystemTheme() : mode;
     var toDark = resolved === "obsidian";
-    preview.setAttribute("data-demo-theme", resolved);
+    preview.setAttribute("data-demo-theme", "paper");
 
     var activeBtn = null;
     shell.querySelectorAll("[data-theme-mode]").forEach(function (btn) {
