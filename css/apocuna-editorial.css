@@ -3104,15 +3104,17 @@ section.present .theme-preview-box {
 }
 
 .sec-service-row--lg {
-  grid-template-columns: 122px 1fr;
+  grid-template-columns: 156px 1fr;
   padding: 20px 22px;
   gap: 18px;
   align-items: center;
 }
 
 .sec-service-row--lg .sec-row-badge {
-  font-size: 12px;
-  padding: 8px 10px;
+  font-size: 16.5px;
+  font-weight: 800;
+  padding: 10px 14px;
+  line-height: 1.2;
   margin-top: 0;
 }
 
@@ -3184,17 +3186,19 @@ section.present .theme-preview-box {
 }
 
 .sec-service-row--titleonly {
-  grid-template-columns: 148px 1fr;
+  grid-template-columns: 196px 1fr;
   align-items: center;
   padding: 22px 22px;
-  gap: 16px;
+  gap: 18px;
   background-color: rgba(242, 239, 224, 0.88);
   backdrop-filter: blur(2px);
 }
 
 .sec-service-row--titleonly .sec-row-badge {
-  font-size: 11.5px;
-  padding: 7px 10px;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 10px 14px;
+  line-height: 1.2;
   margin-top: 0;
 }
 
@@ -3210,16 +3214,18 @@ section.present .theme-preview-box {
 }
 
 .sec-service-row--bib {
-  grid-template-columns: 158px 1fr;
+  grid-template-columns: 204px 1fr;
   align-items: center;
   padding: 22px 20px;
-  gap: 16px;
+  gap: 18px;
   border-width: 1.5px;
 }
 
 .sec-service-row--bib .sec-row-badge {
-  font-size: 11.5px;
-  padding: 7px 9px;
+  font-size: 15.5px;
+  font-weight: 800;
+  padding: 10px 12px;
+  line-height: 1.2;
   margin-top: 0;
 }
 
@@ -3357,15 +3363,17 @@ section.present .theme-preview-box {
 
 /* Slide 12: solo 3 tarjetas grandes de Identidad, Manual de uso y Leyenda */
 .about-card-row--lg {
-  grid-template-columns: 152px 1fr;
+  grid-template-columns: 206px 1fr;
   align-items: center;
-  padding: 24px 20px;
+  padding: 24px 22px;
   gap: 18px;
 }
 
 .about-card-row--lg .sec-row-badge {
-  font-size: 11.5px;
-  padding: 7px 10px;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 10px 14px;
+  line-height: 1.2;
   margin-top: 0;
 }
 
@@ -3373,6 +3381,68 @@ section.present .theme-preview-box {
   font-size: 22px;
   line-height: 1.24;
   margin: 0;
+}
+
+/* Slide 14: TALLER + enlace App */
+.taller-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 28px;
+}
+
+.taller-kene-bars {
+  display: flex;
+  gap: 10px;
+  width: 240px;
+  height: 7px;
+}
+
+.taller-kene-bars span {
+  flex: 1;
+  border-radius: 99px;
+}
+
+.taller-title {
+  font-family: var(--font-display);
+  font-size: clamp(82px, 11.5vw, 138px);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: var(--papel-crema);
+  margin: 0;
+}
+
+.taller-app-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 34px;
+  border-radius: 16px;
+  background-color: rgba(250, 247, 233, 0.06);
+  border: 1.5px solid rgba(250, 247, 233, 0.22);
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--papel-crema);
+  text-decoration: none;
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.taller-app-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--amarillo-andino);
+  background-color: rgba(240, 187, 56, 0.12);
+}
+
+.taller-app-prefix {
+  color: var(--amarillo-andino);
+}
+
+.taller-app-url {
+  color: #67ECC4;
 }
 
 /* ==========================================================================
