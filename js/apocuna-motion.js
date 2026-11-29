@@ -207,9 +207,9 @@
             trackLoop(
               window.anime.animate(loopDrawables, {
                 draw: ["0 0", "0 1", "1 1"],
-                duration: 2400,
-                ease: "inOutCubic",
-                delay: window.anime.stagger(200),
+                duration: 6800,
+                ease: "inOutSine",
+                delay: window.anime.stagger(450),
                 loop: true
               })
             );
