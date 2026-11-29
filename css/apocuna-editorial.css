@@ -474,23 +474,11 @@ body.slide-is-dark .reveal .progress span {
 .cover-emblem-box {
   position: relative;
   z-index: 2;
-  width: 148px;
-  height: 148px;
+  width: 228px;
+  height: 228px;
   background-color: var(--papel-kene);
   border: 2px solid var(--papel-kene);
-  padding: 8px;
-}
-
-.cover-emblem-caption {
-  position: relative;
-  z-index: 2;
-  margin-top: 22px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-light-muted);
-  max-width: 24ch;
-  line-height: 1.4;
+  padding: 10px;
 }
 
 /* ==========================================================================

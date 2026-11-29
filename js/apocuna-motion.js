@@ -43,6 +43,7 @@
   var currentLabTab = "easton";
   var currentCaseId = "medellin";
   var activeAnimations = [];
+  var activeLoops = [];
 
   function prefersReducedMotion() {
     return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -53,6 +54,16 @@
   }
 
   function cancelAndSettleActiveMotion() {
+    while (activeLoops.length) {
+      var loopItem = activeLoops.pop();
+      try {
+        if (loopItem && typeof loopItem.cancel === "function") {
+          loopItem.cancel();
+        }
+      } catch (err) {
+        /* ignorar si ya fue cancelado */
+      }
+    }
     while (activeAnimations.length) {
       var item = activeAnimations.pop();
       try {
@@ -69,6 +80,11 @@
 
   function trackAnim(instance) {
     if (instance) activeAnimations.push(instance);
+    return instance;
+  }
+
+  function trackLoop(instance) {
+    if (instance) activeLoops.push(instance);
     return instance;
   }
 
@@ -169,14 +185,36 @@
 
     // Coreografías específicas con propósito por slide
     if (key === "cover" && window.anime.svg && typeof window.anime.svg.createDrawable === "function") {
-      var kenePaths = slideEl.querySelectorAll("#cover-kene-frame .kene-draw-path");
-      if (kenePaths.length) {
-        tl.add(window.anime.svg.createDrawable(kenePaths), {
+      var borderPath = slideEl.querySelector("#cover-kene-frame .kene-border-path");
+      var colorLines = slideEl.querySelectorAll("#cover-kene-frame .kene-color-line");
+      if (borderPath) {
+        tl.add(window.anime.svg.createDrawable(borderPath), {
           draw: ["0 0", "0 1"],
-          duration: 780,
+          duration: 680,
+          ease: "outQuart"
+        }, 20);
+      }
+      if (colorLines.length) {
+        var drawables = window.anime.svg.createDrawable(colorLines);
+        tl.add(drawables, {
+          draw: ["0 0", "0 1"],
+          duration: 760,
           ease: "outQuart",
-          delay: window.anime.stagger(70)
-        }, 40);
+          delay: window.anime.stagger(75),
+          onComplete: function () {
+            if (currentSlideIndex !== 0 || prefersReducedMotion()) return;
+            var loopDrawables = window.anime.svg.createDrawable(colorLines);
+            trackLoop(
+              window.anime.animate(loopDrawables, {
+                draw: ["0 1", "0.35 1", "0 0.65", "0 1"],
+                duration: 3600,
+                ease: "inOutSine",
+                delay: window.anime.stagger(260),
+                loop: true
+              })
+            );
+          }
+        }, 60);
       }
     }
 
