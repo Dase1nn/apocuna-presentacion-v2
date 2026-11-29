@@ -198,7 +198,7 @@
         var drawables = window.anime.svg.createDrawable(colorLines);
         tl.add(drawables, {
           draw: ["0 0", "0 1"],
-          duration: 760,
+          duration: 720,
           ease: "outQuart",
           delay: window.anime.stagger(75),
           onComplete: function () {
@@ -206,10 +206,10 @@
             var loopDrawables = window.anime.svg.createDrawable(colorLines);
             trackLoop(
               window.anime.animate(loopDrawables, {
-                draw: ["0 1", "0.35 1", "0 0.65", "0 1"],
-                duration: 3600,
-                ease: "inOutSine",
-                delay: window.anime.stagger(260),
+                draw: ["0 0", "0 1", "1 1"],
+                duration: 2400,
+                ease: "inOutCubic",
+                delay: window.anime.stagger(200),
                 loop: true
               })
             );
