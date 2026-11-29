@@ -44,6 +44,9 @@
   var currentCaseId = "medellin";
   var activeAnimations = [];
   var activeLoops = [];
+  var inkRadius = 0;
+  var inkAnim = null;
+  var inkOrigin = { x: 740, y: 210 };
 
   function prefersReducedMotion() {
     return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -290,7 +293,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. SLIDE 5: SELECTOR DE TEMA INTERACTIVO
+     4. SLIDE 5: SELECTOR DE TEMA + TINTA AMAZÓNICA RADIAL DESDE EL SWITCH
      ------------------------------------------------------------------------ */
   function getSystemTheme() {
     if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -299,8 +302,35 @@
     return "paper";
   }
 
-  function applyThemeMode(mode) {
+  function renderInkLayers(radius, cx, cy) {
+    var darkLayer = document.getElementById("design-dark-layer");
+    var halo = document.getElementById("design-ink-halo");
+    var r = Math.max(0, radius);
+    if (darkLayer) {
+      darkLayer.style.clipPath = "circle(" + r.toFixed(1) + "px at " + cx + "px " + cy + "px)";
+    }
+    if (halo) {
+      var hr = r > 1 ? r + 24 : 0;
+      halo.style.clipPath = "circle(" + hr.toFixed(1) + "px at " + cx + "px " + cy + "px)";
+    }
+  }
+
+  function computeSwitchOrigin(stage, btn) {
+    if (!stage || !btn) return { x: 740, y: 210 };
+    var stRect = stage.getBoundingClientRect();
+    var btnRect = btn.getBoundingClientRect();
+    if (!stRect.width || !stRect.height) return { x: 740, y: 210 };
+    var scaleX = stRect.width / 1280;
+    var scaleY = stRect.height / 720;
+    return {
+      x: Math.round((btnRect.left + btnRect.width / 2 - stRect.left) / scaleX),
+      y: Math.round((btnRect.top + btnRect.height / 2 - stRect.top) / scaleY)
+    };
+  }
+
+  function applyThemeMode(mode, animateInk) {
     currentThemeMode = mode;
+    var stage = document.getElementById("slide-design-stage");
     var shell = document.getElementById("theme-tabs");
     var preview = document.getElementById("apocuna-preview-box");
     var surfaceTag = document.getElementById("pv-surface-tag");
@@ -308,6 +338,7 @@
     if (!shell || !preview) return;
 
     var resolved = mode === "auto" ? getSystemTheme() : mode;
+    var toDark = resolved === "obsidian";
     preview.setAttribute("data-demo-theme", resolved);
 
     var activeBtn = null;
@@ -320,18 +351,67 @@
     updateClipTabsOverlay(shell, activeBtn);
 
     if (surfaceTag) {
-      surfaceTag.textContent = resolved === "obsidian"
+      surfaceTag.textContent = toDark
         ? "TINTA AMAZÓNICA · #121614"
         : "PAPEL KENÉ · #FAF7E9";
     }
 
     if (readout) {
       if (mode === "auto") {
-        readout.textContent = "Auto (" + (resolved === "obsidian" ? "Sistema oscuro" : "Sistema claro") + ")";
+        readout.textContent = "Auto (" + (toDark ? "Sistema oscuro" : "Sistema claro") + ")";
       } else if (mode === "obsidian") {
         readout.textContent = "Tinta Amazónica fija";
       } else {
         readout.textContent = "Papel Kené fijo";
+      }
+    }
+
+    if (stage) {
+      var sectionEl = stage.closest("section");
+      if (sectionEl) {
+        sectionEl.setAttribute("data-canvas-theme", toDark ? "dark" : "light");
+      }
+      if (currentSlideIndex === 4) {
+        document.body.classList.toggle("slide-is-dark", toDark);
+        document.body.classList.toggle("slide-is-light", !toDark);
+      }
+
+      if (activeBtn) {
+        inkOrigin = computeSwitchOrigin(stage, activeBtn);
+      }
+      var maxR = Math.ceil(
+        Math.hypot(Math.max(inkOrigin.x, 1280 - inkOrigin.x), Math.max(inkOrigin.y, 720 - inkOrigin.y))
+      ) + 32;
+      var targetR = toDark ? maxR : 0;
+
+      if (inkAnim && typeof inkAnim.cancel === "function") {
+        inkAnim.cancel();
+      }
+
+      if (!animateInk || !hasAnime() || prefersReducedMotion()) {
+        inkRadius = targetR;
+        renderInkLayers(inkRadius, inkOrigin.x, inkOrigin.y);
+        stage.classList.toggle("is-dark-ink", toDark);
+      } else {
+        if (toDark) {
+          stage.classList.add("is-dark-ink");
+        }
+        var state = { r: inkRadius };
+        inkAnim = window.anime.animate(state, {
+          r: targetR,
+          duration: 2100,
+          ease: "inOutSine",
+          onUpdate: function () {
+            inkRadius = state.r;
+            renderInkLayers(inkRadius, inkOrigin.x, inkOrigin.y);
+          },
+          onComplete: function () {
+            inkRadius = targetR;
+            renderInkLayers(inkRadius, inkOrigin.x, inkOrigin.y);
+            stage.classList.toggle("is-dark-ink", toDark);
+            inkAnim = null;
+          }
+        });
       }
     }
   }
@@ -344,13 +424,13 @@
       var btn = e.target.closest("[data-theme-mode]");
       if (!btn) return;
       e.stopPropagation();
-      applyThemeMode(btn.getAttribute("data-theme-mode"));
+      applyThemeMode(btn.getAttribute("data-theme-mode"), true);
     });
 
     if (window.matchMedia) {
       var mq = window.matchMedia("(prefers-color-scheme: dark)");
       var onChange = function () {
-        if (currentThemeMode === "auto") applyThemeMode("auto");
+        if (currentThemeMode === "auto") applyThemeMode("auto", true);
       };
       if (typeof mq.addEventListener === "function") {
         mq.addEventListener("change", onChange);
@@ -359,7 +439,7 @@
       }
     }
 
-    applyThemeMode("auto");
+    applyThemeMode("auto", false);
   }
 
   /* ------------------------------------------------------------------------
@@ -504,7 +584,7 @@
 
       if (currentSlideIndex === 4 && key === "t") {
         var nextTheme = THEME_MODES[(THEME_MODES.indexOf(currentThemeMode) + 1) % THEME_MODES.length];
-        applyThemeMode(nextTheme);
+        applyThemeMode(nextTheme, true);
       } else if (currentSlideIndex === 8) {
         if (key === "1") {
           setLabTab("easton");

@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
-  <link rel="stylesheet" href="css/apocuna-editorial.css?v=6" />
+  <link rel="stylesheet" href="css/apocuna-editorial.css?v=7" />
 </head>
 <body class="slide-is-light">
   <div class="reveal">
@@ -292,10 +292,10 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 5 — APOCUNOSO-STYLE + SELECTOR CLIP-PATH INTERACTIVO
+           SLIDE 5 — APOCUNOSO-STYLE + TINTA AMAZÓNICA RADIAL DESDE EL SWITCH
            =================================================================== -->
       <section data-background-color="#FAF7E9" data-canvas-theme="light" data-slide-key="design">
-        <div class="stage stage-pad surface-light">
+        <div class="stage stage-pad surface-light" id="slide-design-stage">
           <header class="ed-header anim-lead">
             <div>
               <h2 class="ed-title"><em>Apocunoso-Style</em>: estética que ordena la lectura.</h2>
@@ -348,7 +348,7 @@
             </div>
 
             <div class="demo-workspace anim-support">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div class="demo-controls-bar">
                 <div class="clip-tabs-shell" id="theme-tabs" role="tablist" aria-label="Selector de tema en vivo">
                   <div class="clip-tabs-row">
                     <button type="button" class="clip-tab-btn" role="tab" data-theme-mode="auto" aria-selected="true">
@@ -379,7 +379,7 @@
                     </span>
                   </div>
                 </div>
-                <span id="theme-readout-label" style="font-size:13px;font-weight:600;color:#525B55;">Sincronizado con sistema</span>
+                <span id="theme-readout-label" class="theme-readout-label">Sincronizado con sistema</span>
               </div>
 
               <div class="theme-preview-box" id="apocuna-preview-box" data-demo-theme="paper">
@@ -414,6 +414,102 @@
               <div class="demo-shortcut-foot">
                 <span>Atajo durante la charla: tecla <code class="data-num">T</code></span>
                 <span>Transición calibrada en luz y oscuridad</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Halo húmedo de tinta expandiéndose delante del tinte amazónico -->
+          <div class="design-ink-halo" id="design-ink-halo" aria-hidden="true"></div>
+
+          <!-- Capa completa en Tinta Amazónica revelada radialmente desde el switch -->
+          <div class="design-dark-layer stage-pad surface-dark" id="design-dark-layer" aria-hidden="true">
+            <header class="ed-header">
+              <div>
+                <h2 class="ed-title"><em>Apocunoso-Style</em>: estética que ordena la lectura.</h2>
+              </div>
+              <p class="ed-sub">Baja fatiga visual en jornadas largas y semántica cromática inmediata.</p>
+            </header>
+
+            <div class="design-grid">
+              <div class="palette-table">
+                <div class="palette-row">
+                  <span class="palette-swatch" style="background-color:#78C2F4;"></span>
+                  <div>
+                    <strong>Azul Polity</strong>
+                    <span>Instituciones, reglas de juego y demandas</span>
+                  </div>
+                  <span class="palette-hex">#2775AA</span>
+                </div>
+                <div class="palette-row">
+                  <span class="palette-swatch" style="background-color:#4CE0B3;"></span>
+                  <div>
+                    <strong>Esmeralda Policy</strong>
+                    <span>Políticas públicas, evaluaciones y datos</span>
+                  </div>
+                  <span class="palette-hex">#1B8668</span>
+                </div>
+                <div class="palette-row">
+                  <span class="palette-swatch" style="background-color:#F0BB38;"></span>
+                  <div>
+                    <strong>Dorado Kené</strong>
+                    <span>Co-insumos, alertas preventivas y selección</span>
+                  </div>
+                  <span class="palette-hex">#F0BB38</span>
+                </div>
+                <div class="palette-row">
+                  <span class="palette-swatch" style="background-color:#DF6A90;"></span>
+                  <div>
+                    <strong>Rosa Kené</strong>
+                    <span>Retroalimentación, biblioteca y eventos</span>
+                  </div>
+                  <span class="palette-hex">#DF6A90</span>
+                </div>
+                <div class="palette-row">
+                  <span class="palette-swatch" style="background-color:#FF7A6E;"></span>
+                  <div>
+                    <strong>Rojo Señal</strong>
+                    <span>Fugas por corrupción y alertas críticas</span>
+                  </div>
+                  <span class="palette-hex">#D93829</span>
+                </div>
+              </div>
+
+              <div class="demo-workspace">
+                <div class="demo-controls-spacer" aria-hidden="true"></div>
+
+                <div class="theme-preview-box" data-demo-theme="obsidian">
+                  <div class="pv-head">
+                    <span class="pv-brand">APOCUNA HUB<span style="color:var(--pv-green);">.</span></span>
+                    <span class="pv-state-tag">TINTA AMAZÓNICA · #121614</span>
+                  </div>
+
+                  <div class="pv-metrics">
+                    <div class="pv-metric-item">
+                      <div class="pv-metric-val" style="color:var(--pv-blue);">19</div>
+                      <div class="pv-metric-lbl">Tipos normativos</div>
+                    </div>
+                    <div class="pv-metric-item">
+                      <div class="pv-metric-val" style="color:var(--pv-green);">37</div>
+                      <div class="pv-metric-lbl">Fichas técnicas</div>
+                    </div>
+                    <div class="pv-metric-item">
+                      <div class="pv-metric-val" style="color:var(--pv-gold);">80</div>
+                      <div class="pv-metric-lbl">Enlaces auditados</div>
+                    </div>
+                  </div>
+
+                  <div class="pv-reading-panel">
+                    <h3>Lectura prolongada sin deslumbramiento ni contraste artificial</h3>
+                    <p>
+                      Tanto la aplicación Streamlit como las maquetas HTML embebidas responden al instante al modo claro u oscuro del dispositivo.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="demo-shortcut-foot">
+                  <span>Atajo durante la charla: tecla <code class="data-num">T</code></span>
+                  <span>Transición calibrada en luz y oscuridad</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1186,6 +1282,6 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
   <script src="js/vendor/anime.umd.min.js"></script>
-  <script src="js/apocuna-motion.js?v=4"></script>
+  <script src="js/apocuna-motion.js?v=7"></script>
 </body>
 </html>

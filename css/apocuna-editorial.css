@@ -858,6 +858,90 @@ body.slide-is-dark .reveal .progress span {
   gap: 14px;
 }
 
+.demo-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 12;
+}
+
+.demo-controls-spacer {
+  height: 44px;
+}
+
+.theme-readout-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: color 360ms var(--ease-out);
+}
+
+#slide-design-stage.is-dark-ink .theme-readout-label {
+  color: var(--ink-light-muted);
+}
+
+#slide-design-stage.is-dark-ink #theme-tabs {
+  background-color: var(--tinta-panel);
+  border-color: rgba(250, 247, 233, 0.24);
+}
+
+#slide-design-stage.is-dark-ink #theme-tabs .clip-tab-btn {
+  color: var(--ink-light-body);
+}
+
+#slide-design-stage.is-dark-ink #theme-tabs .clip-tabs-overlay {
+  background-color: var(--dorado-kene);
+}
+
+#slide-design-stage.is-dark-ink #theme-tabs .clip-tabs-overlay .clip-tab-clone {
+  color: var(--tinta-amazonica);
+}
+
+.design-ink-halo {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background-color: rgba(20, 34, 27, 0.42);
+  clip-path: circle(0px at 740px 210px);
+  filter: blur(12px);
+}
+
+.design-dark-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  clip-path: circle(0px at 740px 210px);
+}
+
+.design-dark-layer .palette-row {
+  border-top-color: rgba(250, 247, 233, 0.16);
+}
+
+.design-dark-layer .palette-row:last-child {
+  border-bottom-color: rgba(250, 247, 233, 0.16);
+}
+
+.design-dark-layer .palette-swatch {
+  border-color: rgba(250, 247, 233, 0.25);
+}
+
+.design-dark-layer .palette-row strong {
+  color: var(--ink-light);
+}
+
+.design-dark-layer .palette-row span,
+.design-dark-layer .palette-hex,
+.design-dark-layer .demo-shortcut-foot {
+  color: var(--ink-light-muted);
+}
+
 /* Selector segmentado con técnica clip-path de Emil Kowalski */
 .clip-tabs-shell {
   position: relative;
