@@ -495,17 +495,17 @@ body.slide-is-dark .reveal .progress span {
 }
 
 .problem-cell {
-  padding: 28px 44px;
+  padding: 20px 38px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   position: relative;
 }
 
-.problem-cell--tl { border-right: 1px solid rgba(18, 22, 20, 0.16); border-bottom: 1px solid rgba(18, 22, 20, 0.16); padding-left: 0; padding-bottom: 42px; }
-.problem-cell--tr { border-bottom: 1px solid rgba(18, 22, 20, 0.16); padding-left: 56px; padding-right: 0; padding-bottom: 42px; }
-.problem-cell--bl { border-right: 1px solid rgba(18, 22, 20, 0.16); padding-left: 0; padding-top: 42px; }
-.problem-cell--br { padding-left: 56px; padding-right: 0; padding-top: 42px; }
+.problem-cell--tl { border-right: 1px solid rgba(18, 22, 20, 0.16); border-bottom: 1px solid rgba(18, 22, 20, 0.16); padding-left: 0; padding-bottom: 46px; }
+.problem-cell--tr { border-bottom: 1px solid rgba(18, 22, 20, 0.16); padding-left: 52px; padding-right: 0; padding-bottom: 46px; }
+.problem-cell--bl { border-right: 1px solid rgba(18, 22, 20, 0.16); padding-left: 0; padding-top: 46px; }
+.problem-cell--br { padding-left: 52px; padding-right: 0; padding-top: 46px; }
 
 .problem-cell-head {
   display: flex;
@@ -518,10 +518,15 @@ body.slide-is-dark .reveal .progress span {
 .problem-source {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-size: 14px;
+  gap: 10px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--rojo-senal-ink);
+}
+
+.problem-source .ui-ico {
+  width: 21px;
+  height: 21px;
 }
 
 .problem-cell--tr .problem-source { color: var(--azul-polity-ink); }
@@ -529,18 +534,19 @@ body.slide-is-dark .reveal .progress span {
 .problem-cell--br .problem-source { color: var(--rosa-kene-ink); }
 
 .problem-cell h3 {
-  font-size: 25px;
+  font-size: 28.5px;
   font-weight: 700;
-  letter-spacing: -0.022em;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
   color: var(--ink-dark);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .problem-cell p {
-  font-size: 16px;
-  line-height: 1.48;
+  font-size: 18.5px;
+  line-height: 1.42;
   color: var(--ink-body);
-  max-width: 44ch;
+  max-width: 46ch;
 }
 
 .problem-center-hub {
@@ -551,7 +557,7 @@ body.slide-is-dark .reveal .progress span {
   background-color: var(--tinta-amazonica);
   color: var(--papel-kene);
   border: 2px solid var(--rojo-senal);
-  padding: 14px 22px;
+  padding: 16px 26px;
   text-align: center;
   z-index: 3;
   box-shadow: var(--shadow-soft);
@@ -560,16 +566,19 @@ body.slide-is-dark .reveal .progress span {
 .problem-center-hub strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 16.5px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
   color: var(--papel-kene);
 }
 
 .problem-center-hub span {
   display: block;
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--dorado-kene);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .problem-fracture-svg {
