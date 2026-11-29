@@ -399,7 +399,7 @@
         var state = { r: inkRadius };
         inkAnim = window.anime.animate(state, {
           r: targetR,
-          duration: 2100,
+          duration: 4200,
           ease: "inOutSine",
           onUpdate: function () {
             inkRadius = state.r;
