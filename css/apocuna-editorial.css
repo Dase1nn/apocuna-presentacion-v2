@@ -2211,11 +2211,891 @@ body.slide-is-dark .reveal .progress span {
 }
 
 /* ==========================================================================
+   15B. SLIDES 6–12 REDISEÑADOS (7 APARTADOS + CAPTURAS REALES + SLIDE 10 DARK)
+   ========================================================================== */
+
+.sec-split {
+  display: grid;
+  gap: 26px;
+  flex: 1;
+  margin-top: 14px;
+  align-items: center;
+  min-height: 0;
+}
+
+.sec-split--hero {
+  grid-template-columns: 1.04fr 0.96fr;
+  align-items: stretch;
+}
+
+.sec-split--light-right {
+  grid-template-columns: 1.14fr 0.92fr;
+  gap: 22px;
+  margin-top: 12px;
+  align-items: stretch;
+}
+
+.sec-split--balanced {
+  grid-template-columns: 1.12fr 0.94fr;
+  align-items: stretch;
+}
+
+.sec-services-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sec-services-stack--compact {
+  gap: 9px;
+}
+
+.sec-services-stack--lightpaper {
+  gap: 12px;
+  justify-content: center;
+}
+
+.sec-service-row {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 11px 15px;
+  border-radius: 12px;
+  background-color: var(--tinta-panel);
+  border: 1px solid var(--tinta-borde);
+  transition: border-color 260ms var(--ease-out), background-color 260ms var(--ease-out);
+}
+
+.sec-service-row--light {
+  background-color: var(--papel-piedra);
+  border-color: rgba(18, 22, 20, 0.14);
+}
+
+.sec-services-stack--lightpaper .sec-service-row--light {
+  background-color: var(--papel-kene);
+}
+
+.sec-service-row h3 {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink-light);
+  line-height: 1.18;
+  margin-bottom: 3px;
+}
+
+.sec-service-row p {
+  font-size: 13.2px;
+  line-height: 1.4;
+  color: var(--ink-light-muted);
+}
+
+.sec-service-row--light h3 {
+  color: var(--ink-dark);
+}
+
+.sec-service-row--light p {
+  color: var(--ink-body);
+}
+
+.sec-service-row code {
+  font-size: 11.8px;
+}
+
+.sec-row-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 9px;
+  border-radius: 8px;
+  text-align: center;
+  line-height: 1.25;
+  margin-top: 2px;
+  letter-spacing: -0.01em;
+}
+
+.sec-row-badge--blue { background-color: rgba(39, 117, 170, 0.22); color: #8DD0FA; border: 1px solid rgba(120, 194, 244, 0.38); }
+.sec-row-badge--green { background-color: rgba(27, 134, 104, 0.24); color: #67ECC4; border: 1px solid rgba(76, 224, 179, 0.38); }
+.sec-row-badge--gold { background-color: rgba(240, 187, 56, 0.18); color: #F0BB38; border: 1px solid rgba(240, 187, 56, 0.42); }
+.sec-row-badge--pink { background-color: rgba(223, 106, 144, 0.2); color: #F59AB7; border: 1px solid rgba(223, 106, 144, 0.4); }
+.sec-row-badge--red { background-color: rgba(217, 56, 41, 0.2); color: #FF8B80; border: 1px solid rgba(255, 122, 110, 0.42); }
+
+.sec-service-row--light .sec-row-badge--blue,
+.about-card-row .sec-row-badge--blue { background-color: rgba(39, 117, 170, 0.13); color: #19537A; border-color: rgba(39, 117, 170, 0.34); }
+.sec-service-row--light .sec-row-badge--green { background-color: rgba(27, 134, 104, 0.13); color: #105A45; border-color: rgba(27, 134, 104, 0.34); }
+.sec-service-row--light .sec-row-badge--gold { background-color: rgba(240, 187, 56, 0.22); color: #6E4800; border-color: rgba(140, 94, 0, 0.34); }
+.sec-service-row--light .sec-row-badge--pink { background-color: rgba(223, 106, 144, 0.16); color: #8B2046; border-color: rgba(178, 58, 100, 0.34); }
+.sec-service-row--light .sec-row-badge--red { background-color: rgba(217, 56, 41, 0.13); color: #9C2014; border-color: rgba(217, 56, 41, 0.34); }
+
+/* Reestablecer contraste alto en rows oscuros de Slide 12 (about) */
+.about-card-row .sec-row-badge--blue { background-color: rgba(39, 117, 170, 0.22); color: #8DD0FA; border-color: rgba(120, 194, 244, 0.38); }
+.about-card-row .sec-row-badge--green { background-color: rgba(27, 134, 104, 0.24); color: #67ECC4; border-color: rgba(76, 224, 179, 0.38); }
+.about-card-row .sec-row-badge--gold { background-color: rgba(240, 187, 56, 0.18); color: #F0BB38; border-color: rgba(240, 187, 56, 0.42); }
+
+/* Marco flotante premium para capturas reales de apocuna.streamlit.app */
+.app-shot-frame {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-self: center;
+  width: 100%;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.app-shot-frame--dark {
+  background-color: var(--tinta-elevada);
+  border: 1.5px solid rgba(250, 247, 233, 0.22);
+  box-shadow: 0 22px 46px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(240, 187, 56, 0.08);
+}
+
+.app-shot-frame--light {
+  background-color: var(--papel-kene);
+  border: 1.5px solid rgba(18, 22, 20, 0.24);
+  box-shadow: 0 18px 40px -16px rgba(18, 22, 20, 0.22);
+}
+
+.app-shot-frame--emerald {
+  background-color: var(--papel-kene);
+  border: 2px solid var(--ink-dark);
+  box-shadow: 0 18px 38px -14px rgba(10, 42, 32, 0.48);
+}
+
+.app-shot-chrome {
+  height: 32px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(18, 22, 20, 0.14);
+}
+
+.app-shot-frame--dark .app-shot-chrome {
+  background-color: #1A201D;
+  border-bottom-color: rgba(250, 247, 233, 0.14);
+}
+
+.app-shot-frame--light .app-shot-chrome,
+.app-shot-frame--emerald .app-shot-chrome {
+  background-color: var(--papel-piedra);
+}
+
+.app-shot-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.app-shot-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+
+.app-shot-dots span:nth-child(1) { background-color: var(--rojo-senal); }
+.app-shot-dots span:nth-child(2) { background-color: var(--dorado-kene); }
+.app-shot-dots span:nth-child(3) { background-color: var(--esmeralda-policy); }
+
+.app-shot-url {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-shot-frame--dark .app-shot-url {
+  color: var(--ink-light-muted);
+}
+
+.app-shot-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #4CE0B3;
+}
+
+.app-shot-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: rgba(39, 117, 170, 0.14);
+  color: var(--azul-polity-ink);
+}
+
+.app-shot-frame--dark .app-shot-tag {
+  background-color: rgba(240, 187, 56, 0.16);
+  color: var(--dorado-kene);
+}
+
+.app-shot-viewport {
+  background-color: #FAF7E9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-shot-viewport img {
+  width: 100%;
+  height: auto;
+  max-height: 315px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.app-shot-frame--compact .app-shot-viewport img {
+  max-height: 214px;
+}
+
+.app-shot-frame--emerald .app-shot-viewport img {
+  max-height: 248px;
+}
+
+[data-slide-key="normas"] .app-shot-frame {
+  align-self: flex-start;
+}
+
+[data-slide-key="normas"] .app-shot-viewport img {
+  max-height: 282px;
+}
+
+[data-slide-key="fen"] .app-shot-viewport img {
+  max-height: 288px;
+}
+
+[data-slide-key="fen"] .shot-plus-meta {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+/* Ajuste específico Slide 7 (Rastrea la Norma con pipeline + captura) */
+[data-slide-key="normas"] .pipeline-band {
+  margin-top: 10px;
+  padding: 12px 16px;
+}
+
+[data-slide-key="normas"] .pipeline-svg-track {
+  margin-bottom: 6px;
+}
+
+[data-slide-key="normas"] .pipe-step {
+  padding-top: 7px;
+}
+
+[data-slide-key="normas"] .pipe-step h3 {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+[data-slide-key="normas"] .pipe-step p {
+  font-size: 12.2px;
+  line-height: 1.32;
+}
+
+.normas-left-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dual-fields--compact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 0;
+  flex: 0 0 auto;
+}
+
+.dual-fields--compact .field-panel {
+  padding: 15px 18px;
+  border-radius: 13px;
+}
+
+.dual-fields--compact .field-panel-top {
+  font-size: 12px;
+  padding-bottom: 8px;
+}
+
+.dual-fields--compact .field-panel h3 {
+  font-size: 20px;
+  margin: 8px 0 5px 0;
+}
+
+.dual-fields--compact .field-panel p {
+  font-size: 13px;
+  line-height: 1.38;
+}
+
+.sec-tabs-strip {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 12px;
+  flex: 1;
+}
+
+.sec-mini-card {
+  background-color: var(--papel-piedra);
+  border: 1px solid rgba(18, 22, 20, 0.14);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.sec-mini-card strong {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink-dark);
+}
+
+.sec-mini-card p {
+  font-size: 12.5px;
+  line-height: 1.38;
+  color: var(--ink-body);
+}
+
+/* Ajuste Slide 8 (Políticas y Datos) */
+.ev-modules-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ev-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.ev-kpi-cell {
+  background-color: var(--tinta-panel);
+  border: 1px solid var(--tinta-borde);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ev-kpi-cell strong {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ev-kpi-cell span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-light-muted);
+}
+
+.shot-plus-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.join-keys-bar {
+  background-color: var(--tinta-panel);
+  border: 1px solid var(--tinta-borde);
+  border-radius: 12px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.join-keys-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-light-muted);
+}
+
+.join-keys-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.join-key-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background-color: rgba(120, 194, 244, 0.14);
+  color: #8DD0FA;
+  border: 1px solid rgba(120, 194, 244, 0.34);
+}
+
+/* Ajuste Slide 9 (Monitoreo El Niño en Lienzo Claro + Sonar) */
+.fen-light-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+}
+
+.fen-agencies-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.fen-chip-light {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background-color: var(--papel-piedra);
+  color: var(--azul-polity-ink);
+  border: 1px solid rgba(39, 117, 170, 0.28);
+}
+
+.fen-sonar-bar {
+  background-color: var(--papel-piedra);
+  border: 1px solid rgba(18, 22, 20, 0.16);
+  border-radius: 12px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sonar-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  position: relative;
+}
+
+.sonar-wrap strong {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--rojo-senal-ink);
+}
+
+.sonar-core {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--rojo-senal);
+  position: relative;
+  z-index: 2;
+}
+
+.sonar-ring {
+  position: absolute;
+  left: -3.5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rojo-senal);
+  pointer-events: none;
+  z-index: 1;
+  animation: sonarPulse 2.8s var(--ease-out) infinite;
+}
+
+/* Ajuste Slide 10 (Biblioteca y Maquetas sobre Tinta Amazónica) */
+.clip-tabs-shell--dark {
+  background-color: var(--tinta-panel);
+  border-color: rgba(250, 247, 233, 0.22);
+}
+
+.clip-tabs-shell--dark .clip-tab-btn {
+  color: var(--ink-light-body);
+}
+
+.clip-tabs-shell--dark .clip-tabs-overlay {
+  background-color: var(--dorado-kene);
+}
+
+.clip-tabs-shell--dark .clip-tabs-overlay .clip-tab-clone {
+  color: var(--tinta-amazonica);
+}
+
+.lab-stage--darkhost {
+  background-color: var(--papel-kene);
+  border-color: rgba(250, 247, 233, 0.25);
+}
+
+.bib-overview-grid {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: 22px;
+  height: 100%;
+  align-items: center;
+}
+
+/* Ajuste Slide 11 (Escuela y Becas Split) */
+[data-slide-key="academy"] .academy-left {
+  padding: 34px 34px 40px 44px;
+  gap: 14px;
+}
+
+[data-slide-key="academy"] .academy-left h2 {
+  font-size: 33px;
+}
+
+[data-slide-key="academy"] .academy-right {
+  padding: 32px 50px 42px 46px;
+}
+
+[data-slide-key="academy"] .academy-ledger-row {
+  padding: 14px 0;
+  grid-template-columns: 78px 1fr;
+  gap: 16px;
+}
+
+[data-slide-key="academy"] .academy-num {
+  font-size: 42px;
+}
+
+[data-slide-key="academy"] .academy-ledger-row h3 {
+  font-size: 18px;
+}
+
+[data-slide-key="academy"] .academy-ledger-row p {
+  font-size: 13.4px;
+  line-height: 1.42;
+}
+
+/* Ajuste Slide 12 (Sobre Apocuna + Cierre y QR en vivo) */
+.about-final-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.96fr;
+  gap: 26px;
+  flex: 1;
+  margin-top: 14px;
+  align-items: stretch;
+}
+
+.about-tabs-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.about-card-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background-color: var(--tinta-panel);
+  border: 1px solid var(--tinta-borde);
+}
+
+.about-card-row h3 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink-light);
+  margin-bottom: 3px;
+}
+
+.about-card-row p {
+  font-size: 13.4px;
+  line-height: 1.42;
+  color: var(--ink-light-muted);
+}
+
+.about-audit-strip {
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr 1fr;
+  gap: 10px;
+}
+
+.audit-pill {
+  background-color: var(--tinta-elevada);
+  border: 1px solid var(--tinta-borde);
+  border-radius: 11px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.audit-pill strong,
+.audit-pill code {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: #4CE0B3;
+}
+
+.audit-pill span {
+  font-size: 11.8px;
+  color: var(--ink-light-muted);
+}
+
+.about-right-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-qr-card {
+  position: relative;
+  border-radius: 15px;
+  background-color: var(--tinta-elevada);
+  border: 1px solid rgba(240, 187, 56, 0.28);
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.about-qr-kene-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.about-qr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  z-index: 2;
+}
+
+.about-qr-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dorado-kene);
+}
+
+.about-qr-copy h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink-light);
+  line-height: 1.15;
+}
+
+.about-qr-urls {
+  font-size: 11.5px;
+  color: var(--ink-light-body);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.about-qr-urls span:last-child {
+  color: var(--ink-light-muted);
+}
+
+.about-qr-card .bt-qr-code-box {
+  width: 118px;
+  height: 118px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   15C. ANIMACIONES CONTINUAS PREMIUM (GPU COMPOSITOR · ULTRA SUAVES)
+   ========================================================================== */
+
+/* Profundidad sutil y viva sobre lienzos oscuros */
+.surface-dark::before {
+  content: "";
+  position: absolute;
+  inset: -120px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(39, 117, 170, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 82% 76%, rgba(27, 134, 104, 0.1) 0%, transparent 48%),
+    radial-gradient(circle at 52% 48%, rgba(240, 187, 56, 0.04) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+  animation: ambientBreath 14s ease-in-out infinite alternate;
+}
+
+.surface-dark > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cinta Kené con reflejo sedoso continuo */
+.kene-strip {
+  position: relative;
+  overflow: hidden;
+}
+
+.kene-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-140%);
+  pointer-events: none;
+  animation: keneSheen 7.5s var(--ease-in-out) infinite;
+}
+
+/* Flotación respiratoria premium en marcos de captura */
+section.present .app-shot-frame {
+  animation: floatFrame 7.2s ease-in-out infinite;
+}
+
+section.present .app-shot-chrome::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  transform: translateX(-160%);
+  pointer-events: none;
+  animation: chromeSheen 8.5s ease-in-out infinite;
+}
+
+/* Pulso en vivo discreto */
+.live-pulse-dot,
+.cover-launch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: #4CE0B3;
+  animation: liveDotPulse 2.8s ease-in-out infinite;
+}
+
+.cover-launch-dot {
+  background-color: var(--dorado-kene);
+}
+
+/* Slide 2: flujo punteado continuo hacia el cuello de botella */
+section.present .fracture-line {
+  animation: dashFlow 9s linear infinite;
+}
+
+/* Slide 3: respiración del marco Kené e impulso suave en flecha */
+section.present .purpose-art-frame {
+  animation: keneFrameGlow 6.5s ease-in-out infinite alternate;
+}
+
+section.present .purpose-quote-block svg {
+  animation: gentleNudge 3.6s ease-in-out infinite;
+}
+
+/* Slide 4: cadencia armónica en la tríada */
+section.present .turn-word--polity { animation: triadBreath 8s ease-in-out 0s infinite; }
+section.present .turn-word--policy { animation: triadBreath 8s ease-in-out 2.6s infinite; }
+section.present .turn-word--decide { animation: triadBreath 8s ease-in-out 5.2s infinite; }
+
+/* Slide 5: borde editorial respirando en vista previa */
+section.present .theme-preview-box {
+  animation: previewPoise 7.5s ease-in-out infinite alternate;
+}
+
+@keyframes ambientBreath {
+  0%   { transform: translate3d(-12px, -8px, 0) scale(1); opacity: 0.78; }
+  100% { transform: translate3d(14px, 10px, 0) scale(1.06); opacity: 1; }
+}
+
+@keyframes keneSheen {
+  0%   { transform: translateX(-140%); opacity: 0; }
+  18%  { opacity: 1; }
+  52%  { transform: translateX(340%); opacity: 0; }
+  100% { transform: translateX(340%); opacity: 0; }
+}
+
+@keyframes floatFrame {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50%      { transform: translate3d(0, -4.5px, 0); }
+}
+
+@keyframes chromeSheen {
+  0%   { transform: translateX(-160%); opacity: 0; }
+  20%  { opacity: 0.85; }
+  48%  { transform: translateX(380%); opacity: 0; }
+  100% { transform: translateX(380%); opacity: 0; }
+}
+
+@keyframes liveDotPulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50%      { transform: scale(1.38); opacity: 0.5; }
+}
+
+@keyframes dashFlow {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -120; }
+}
+
+@keyframes keneFrameGlow {
+  0%   { box-shadow: 0 0 0 rgba(39, 117, 170, 0); }
+  100% { box-shadow: 0 8px 24px -10px rgba(39, 117, 170, 0.32); }
+}
+
+@keyframes gentleNudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(4px); }
+}
+
+@keyframes triadBreath {
+  0%, 100% { filter: brightness(1); transform: translateY(0); }
+  20%      { filter: brightness(1.16); transform: translateY(-2px); }
+  45%      { filter: brightness(1); transform: translateY(0); }
+}
+
+@keyframes previewPoise {
+  0%   { box-shadow: var(--shadow-soft); }
+  100% { box-shadow: 0 18px 40px -14px rgba(18, 22, 20, 0.16), 0 0 0 1px rgba(27, 134, 104, 0.12); }
+}
+
+@keyframes sonarPulse {
+  0%   { transform: scale(0.75); opacity: 0.72; }
+  75%  { transform: scale(2.35); opacity: 0; }
+  100% { transform: scale(2.35); opacity: 0; }
+}
+
+/* ==========================================================================
    16. ACCESIBILIDAD & FALLBACK OFFLINE
    ========================================================================== */
 
 @media (hover: hover) and (pointer: fine) {
   .clip-tab-btn:hover { color: var(--azul-polity); }
+  .clip-tabs-shell--dark .clip-tab-btn:hover { color: var(--dorado-kene); }
   .search-chip-btn:hover { border-color: var(--dorado-kene); }
   .case-btn:hover { border-color: var(--azul-polity); }
   .xray-btn:hover { background-color: #E2AE2B; }
@@ -2228,6 +3108,13 @@ body.slide-is-dark .reveal .progress span {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .sonar-ring,
+  .surface-dark::before,
+  .kene-strip::after,
+  .app-shot-chrome::after {
+    animation: none !important;
   }
 }
 

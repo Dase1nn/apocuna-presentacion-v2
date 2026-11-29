@@ -40,7 +40,7 @@
 
   var currentSlideIndex = 0;
   var currentThemeMode = "auto";
-  var currentLabTab = "easton";
+  var currentLabTab = "overview";
   var currentCaseId = "medellin";
   var activeAnimations = [];
   var activeLoops = [];
@@ -254,37 +254,165 @@
       }
     }
 
+    if (key === "inicio") {
+      var serviceRows = slideEl.querySelectorAll(".sec-service-row");
+      if (serviceRows.length) {
+        trackLoop(
+          window.anime.animate(serviceRows, {
+            borderColor: [
+              "rgba(250, 247, 233, 0.16)",
+              "rgba(240, 187, 56, 0.42)",
+              "rgba(250, 247, 233, 0.16)"
+            ],
+            duration: 5800,
+            ease: "inOutSine",
+            delay: window.anime.stagger(750),
+            loop: true
+          })
+        );
+      }
+    }
+
     if (key === "normas" && window.anime.svg && typeof window.anime.svg.createDrawable === "function") {
       var pipeLine = slideEl.querySelector(".pipe-draw-line");
+      var packetDot = document.getElementById("normas-packet-dot");
+      var packetHalo = document.getElementById("normas-packet-halo");
       if (pipeLine) {
         tl.add(window.anime.svg.createDrawable(pipeLine), {
           draw: ["0 0", "0 1"],
           duration: 680,
-          ease: "outQuart"
+          ease: "outQuart",
+          onComplete: function () {
+            if (currentSlideIndex !== 6 || prefersReducedMotion()) return;
+            if (packetDot && packetHalo) {
+              var pkt = { cx: 60 };
+              trackLoop(
+                window.anime.animate(pkt, {
+                  cx: [60, 940],
+                  duration: 7600,
+                  ease: "inOutSine",
+                  loop: true,
+                  onUpdate: function () {
+                    var xStr = pkt.cx.toFixed(1);
+                    packetDot.setAttribute("cx", xStr);
+                    packetHalo.setAttribute("cx", xStr);
+                  }
+                })
+              );
+              var haloState = { r: 8, op: 0.25 };
+              trackLoop(
+                window.anime.animate(haloState, {
+                  r: [8, 12.5, 8],
+                  op: [0.32, 0.12, 0.32],
+                  duration: 2400,
+                  ease: "inOutSine",
+                  loop: true,
+                  onUpdate: function () {
+                    packetHalo.setAttribute("r", haloState.r.toFixed(1));
+                    packetHalo.setAttribute("fill-opacity", haloState.op.toFixed(2));
+                  }
+                })
+              );
+            }
+          }
         }, 120);
       }
     }
 
-    if (key === "rigor" && window.anime.svg && typeof window.anime.svg.createDrawable === "function") {
-      var bridgeLine = slideEl.querySelector(".bridge-draw-line");
-      if (bridgeLine) {
-        tl.add(window.anime.svg.createDrawable(bridgeLine), {
-          draw: ["0 0", "0 1"],
-          duration: 620,
-          ease: "outQuart"
-        }, 180);
+    if (key === "datos") {
+      var keyChips = slideEl.querySelectorAll(".join-key-chip");
+      if (keyChips.length) {
+        trackLoop(
+          window.anime.animate(keyChips, {
+            borderColor: [
+              "rgba(120, 194, 244, 0.34)",
+              "rgba(76, 224, 179, 0.78)",
+              "rgba(120, 194, 244, 0.34)"
+            ],
+            duration: 5000,
+            ease: "inOutSine",
+            delay: window.anime.stagger(650),
+            loop: true
+          })
+        );
       }
     }
 
-    if (key === "bento") {
-      var tiles = slideEl.querySelectorAll(".anim-bento");
-      if (tiles.length) {
-        tl.add(tiles, {
-          scale: [0.96, 1],
-          opacity: [0, 1],
-          duration: 420,
-          delay: window.anime.stagger(34, { from: "center", ease: "outQuad" })
-        }, 60);
+    if (key === "fen") {
+      var fenChips = slideEl.querySelectorAll(".fen-chip-light");
+      if (fenChips.length) {
+        trackLoop(
+          window.anime.animate(fenChips, {
+            borderColor: [
+              "rgba(39, 117, 170, 0.28)",
+              "rgba(27, 134, 104, 0.65)",
+              "rgba(39, 117, 170, 0.28)"
+            ],
+            duration: 5200,
+            ease: "inOutSine",
+            delay: window.anime.stagger(550),
+            loop: true
+          })
+        );
+      }
+    }
+
+    if (key === "academy") {
+      var academyRows = slideEl.querySelectorAll(".academy-ledger-row");
+      if (academyRows.length) {
+        trackLoop(
+          window.anime.animate(academyRows, {
+            borderTopColor: [
+              "rgba(18, 22, 20, 0.16)",
+              "rgba(27, 134, 104, 0.52)",
+              "rgba(18, 22, 20, 0.16)"
+            ],
+            duration: 5800,
+            ease: "inOutSine",
+            delay: window.anime.stagger(750),
+            loop: true
+          })
+        );
+      }
+    }
+
+    if (key === "about") {
+      var aboutStroke = slideEl.querySelector("#about-kene-border .about-kene-draw");
+      if (aboutStroke && window.anime.svg && typeof window.anime.svg.createDrawable === "function") {
+        var aboutDrawables = window.anime.svg.createDrawable(aboutStroke);
+        tl.add(aboutDrawables, {
+          draw: ["0 0", "0 1"],
+          duration: 720,
+          ease: "outQuart",
+          onComplete: function () {
+            if (currentSlideIndex !== 11 || prefersReducedMotion()) return;
+            var loopAbout = window.anime.svg.createDrawable(aboutStroke);
+            trackLoop(
+              window.anime.animate(loopAbout, {
+                draw: ["0 0", "0 1", "1 1"],
+                duration: 7500,
+                ease: "inOutSine",
+                loop: true
+              })
+            );
+          }
+        }, 140);
+      }
+      var auditPills = slideEl.querySelectorAll(".audit-pill");
+      if (auditPills.length) {
+        trackLoop(
+          window.anime.animate(auditPills, {
+            borderColor: [
+              "rgba(250, 247, 233, 0.16)",
+              "rgba(76, 224, 179, 0.5)",
+              "rgba(250, 247, 233, 0.16)"
+            ],
+            duration: 5400,
+            ease: "inOutSine",
+            delay: window.anime.stagger(750),
+            loop: true
+          })
+        );
       }
     }
 
@@ -443,7 +571,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. SLIDE 7: BUSCADOR GLOBAL TRANSVERSAL INTERACTIVO
+     5. SLIDE 6: BUSCADOR GLOBAL TRANSVERSAL INTERACTIVO
      ------------------------------------------------------------------------ */
   function applySearchTerm(term) {
     var hits = SEARCH_MAP[term] || [];
@@ -460,7 +588,7 @@
     });
   }
 
-  function initSlide7Search() {
+  function initSlide6Search() {
     document.querySelectorAll("[data-search-term]").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -471,9 +599,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. SLIDE 9: MAQUETAS VIVAS (EASTON SPRING X-RAY + TRADUCCIÓN POLÍTICA)
+     6. SLIDE 10: BIBLIOTECA + MAQUETAS VIVAS (EASTON X-RAY + TRADUCCIÓN)
      ------------------------------------------------------------------------ */
-  function setLabTab(tabId) {
+  function setLabTab(tabId, animatePanel) {
     currentLabTab = tabId;
     var shell = document.getElementById("lab-tabs");
     if (!shell) return;
@@ -485,11 +613,25 @@
       if (match) activeBtn = btn;
     });
     updateClipTabsOverlay(shell, activeBtn);
+    requestAnimationFrame(function () {
+      updateClipTabsOverlay(shell, activeBtn);
+    });
 
     document.querySelectorAll("[data-lab-panel]").forEach(function (panel) {
       var show = panel.getAttribute("data-lab-panel") === tabId;
       if (show) {
         panel.removeAttribute("hidden");
+        if (animatePanel && hasAnime() && !prefersReducedMotion()) {
+          window.anime.utils.remove(panel);
+          trackAnim(
+            window.anime.animate(panel, {
+              opacity: [0.35, 1],
+              translateY: [6, 0],
+              duration: 240,
+              ease: "outExpo"
+            })
+          );
+        }
       } else {
         panel.setAttribute("hidden", "");
       }
@@ -539,14 +681,14 @@
     });
   }
 
-  function initSlide9() {
+  function initSlide10Lab() {
     var shell = document.getElementById("lab-tabs");
     if (shell) {
       shell.addEventListener("click", function (e) {
         var btn = e.target.closest("[data-lab-tab]");
         if (!btn) return;
         e.stopPropagation();
-        setLabTab(btn.getAttribute("data-lab-tab"));
+        setLabTab(btn.getAttribute("data-lab-tab"), true);
       });
     }
 
@@ -566,7 +708,7 @@
       });
     });
 
-    setLabTab("easton");
+    setLabTab("overview", false);
     setEastonXray(true, false);
     setCase("medellin");
   }
@@ -585,11 +727,13 @@
       if (currentSlideIndex === 4 && key === "t") {
         var nextTheme = THEME_MODES[(THEME_MODES.indexOf(currentThemeMode) + 1) % THEME_MODES.length];
         applyThemeMode(nextTheme, true);
-      } else if (currentSlideIndex === 8) {
+      } else if (currentSlideIndex === 9) {
         if (key === "1") {
-          setLabTab("easton");
+          setLabTab("overview", true);
         } else if (key === "2") {
-          setLabTab("traduccion");
+          setLabTab("easton", true);
+        } else if (key === "3") {
+          setLabTab("traduccion", true);
         } else if (key === "x" && currentLabTab === "easton") {
           var xrayBtn = document.getElementById("ed-xray-btn");
           if (xrayBtn) setEastonXray(xrayBtn.getAttribute("aria-pressed") !== "true", true);
@@ -695,8 +839,8 @@
      ------------------------------------------------------------------------ */
   function bootstrap() {
     initSlide5();
-    initSlide7Search();
-    initSlide9();
+    initSlide6Search();
+    initSlide10Lab();
     initShortcuts();
 
     if (typeof window.Reveal === "undefined") {
