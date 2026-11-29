@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
-  <link rel="stylesheet" href="css/apocuna-editorial.css?v=9" />
+  <link rel="stylesheet" href="css/apocuna-editorial.css?v=10" />
 </head>
 <body class="slide-is-light">
   <div class="reveal">
@@ -526,28 +526,28 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 6 — APARTADO 1: INICIO (PORTADA EJECUTIVA Y PULSO DIARIO)
+           SLIDE 6 — APARTADO 1: INICIO (NAVEGACIÓN, ATAJOS Y BUSCADOR)
            =================================================================== -->
       <section data-background-color="#121614" data-canvas-theme="dark" data-slide-key="inicio">
         <div class="stage stage-pad surface-dark">
           <header class="ed-header anim-lead">
             <div>
-              <h2 class="ed-title">1. Inicio: portada ejecutiva, accesos y pulso diario.</h2>
+              <h2 class="ed-title">1. Inicio: portada ejecutiva y orientación rápida.</h2>
             </div>
-            <p class="ed-sub">Punto de entrada por intención de uso con telemetría en vivo desde el primer segundo.</p>
+            <p class="ed-sub">Punto de entrada por intención de uso desde la primera pantalla.</p>
           </header>
 
-          <div class="sec-split sec-split--hero">
-            <div class="sec-services-stack anim-support">
-              <div class="sec-service-row">
+          <div class="sec-split sec-split--hero sec-split--spacious">
+            <div class="sec-services-stack sec-services-stack--large anim-support">
+              <div class="sec-service-row sec-service-row--lg">
                 <span class="sec-row-badge sec-row-badge--blue">Navegación</span>
                 <div>
                   <h3>Barra lateral persistente y enlaces directos</h3>
-                  <p>Selector <strong>Auto / Oscuro / Claro</strong> (<em>apocunoso-style</em>), 7 módulos, tarjeta <strong>Radar Automatizado</strong> y <em>permalinks</em> compartibles.</p>
+                  <p>Selector <strong>Auto / Oscuro / Claro</strong> (<em>apocunoso-style</em>), 7 módulos, Radar Automatizado y <em>permalinks</em> compartibles.</p>
                 </div>
               </div>
 
-              <div class="sec-service-row">
+              <div class="sec-service-row sec-service-row--lg">
                 <span class="sec-row-badge sec-row-badge--green">Atajos</span>
                 <div>
                   <h3>4 accesos rápidos por intención de uso</h3>
@@ -555,66 +555,31 @@
                 </div>
               </div>
 
-              <div class="sec-service-row">
-                <span class="sec-row-badge sec-row-badge--gold">Pulso Diario</span>
+              <div class="sec-service-row sec-service-row--lg">
+                <span class="sec-row-badge sec-row-badge--gold">Buscador</span>
                 <div>
-                  <h3>4 KPIs clicables + Boletín matutino de <em>El Peruano</em></h3>
-                  <p>Contadores en vivo y acceso directo matutino con doble botón: abrir edición oficial o <em>Analiza la norma →</em>.</p>
-                </div>
-              </div>
-
-              <div class="sec-service-row">
-                <span class="sec-row-badge sec-row-badge--pink">Coyuntura</span>
-                <div>
-                  <h3>Radar de Noticias en 3 pestañas temáticas</h3>
-                  <p>Carruseles con <strong>50 noticias</strong> clasificadas en <em>Gestión Pública</em>, <em>Políticas Públicas</em> y <em>Gobernabilidad</em>.</p>
+                  <h3>Barra de búsqueda global transversal</h3>
+                  <p>Consulta unificada en todo Apocuna: normas de <em>El Peruano</em>, noticias, microdatos, fichas técnicas, FEN y cursos.</p>
                 </div>
               </div>
             </div>
 
-            <figure class="app-shot-frame app-shot-frame--dark anim-support">
+            <figure class="app-shot-frame app-shot-frame--dark app-shot-frame--tall anim-support">
               <div class="app-shot-chrome">
                 <div class="app-shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                 <span class="app-shot-url">apocuna.streamlit.app · Inicio</span>
                 <span class="app-shot-live"><i class="live-pulse-dot" aria-hidden="true"></i> EN VIVO</span>
               </div>
               <div class="app-shot-viewport">
-                <img src="assets/screens/01_inicio.png" alt="Captura real del apartado Inicio de Apocuna Hub con barra lateral, banner Kené y accesos rápidos" width="1004" height="550" />
+                <img src="assets/screens/01_inicio.png" alt="Captura real del apartado Inicio de Apocuna Hub con barra lateral, buscador y accesos rápidos" width="1004" height="550" />
               </div>
             </figure>
-          </div>
-
-          <div class="search-bar-panel anim-support">
-            <div class="search-top-line">
-              <div class="search-query-pill">
-                <svg class="ui-ico" style="color:#F0BB38;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <span>Buscador Global transversal:</span>
-                <strong id="search-active-term" style="color:#F0BB38;">"ENAHO"</strong>
-              </div>
-              <div class="search-chips-group" role="group" aria-label="Consultas de ejemplo del buscador">
-                <button type="button" class="search-chip-btn" data-search-term="ENAHO" aria-pressed="true">ENAHO</button>
-                <button type="button" class="search-chip-btn" data-search-term="CEPLAN" aria-pressed="false">CEPLAN</button>
-                <button type="button" class="search-chip-btn" data-search-term="PP 0068" aria-pressed="false">PP 0068</button>
-                <button type="button" class="search-chip-btn" data-search-term="Easton" aria-pressed="false">Easton</button>
-              </div>
-            </div>
-
-            <div class="search-modules-row" id="search-modules-row">
-              <span class="search-mod-pill" data-mod="inicio">1. Inicio</span>
-              <span class="search-mod-pill" data-mod="normas">2. Rastrea la Norma</span>
-              <span class="search-mod-pill is-hit" data-mod="datos">3. Políticas y Datos</span>
-              <span class="search-mod-pill" data-mod="fen">4. Monitoreo FEN</span>
-              <span class="search-mod-pill" data-mod="biblioteca">5. Biblioteca</span>
-              <span class="search-mod-pill is-hit" data-mod="escuela">6. Escuela</span>
-              <span class="search-mod-pill is-hit" data-mod="sobre">7. Sobre Apocuna</span>
-            </div>
           </div>
         </div>
 
         <aside class="notes">
-          <strong>[4:20 – 5:20 · 60 seg] Apartado 1: Inicio</strong><br>
-          • Explicar cómo la portada combina navegación lateral bitemática, telemetría en vivo, 4 accesos por intención, boletín matutino y Radar de 50 noticias.<br>
-          • Probar clic en los chips del <strong>Buscador Global</strong> (<code>CEPLAN</code>, <code>PP 0068</code>, <code>Easton</code>) para mostrar cómo cruza módulos.
+          <strong>[4:20 – 5:10 · 50 seg] Apartado 1: Inicio</strong><br>
+          • Mostrar los tres pilares de navegación desde Inicio: barra lateral persistente con selector de tema y permalinks, los 4 accesos rápidos por intención y la barra de búsqueda global transversal.
         </aside>
       </section>
 
@@ -694,14 +659,14 @@
                 </article>
               </div>
 
-              <div class="sec-tabs-strip">
-                <div class="sec-mini-card">
-                  <strong>Tab 1 · Normas de <em>El Peruano</em> + Filtros</strong>
-                  <p>Vitrina destacada y <strong>5 filtros</strong> (fecha, eje, subtema, entidad, Política Nacional CEPLAN). Cada <em>Ficha Analítica</em> detalla qué dispone, repercusiones y citas verificadas.</p>
+              <div class="sec-tabs-strip sec-tabs-strip--titles">
+                <div class="sec-mini-card sec-mini-card--titleonly">
+                  <span class="sec-mini-kicker">Pestaña 01</span>
+                  <strong>Normas de <em>El Peruano</em> + Filtros combinados</strong>
                 </div>
-                <div class="sec-mini-card">
-                  <strong>Tab 2 · Monitoreo en Prensa (50)</strong>
-                  <p>Carrusel con 50 registros de decretos, proyectos de ley y resoluciones reportados en medios nacionales.</p>
+                <div class="sec-mini-card sec-mini-card--titleonly">
+                  <span class="sec-mini-kicker">Pestaña 02</span>
+                  <strong>Monitoreo en Prensa (50 registros)</strong>
                 </div>
               </div>
             </div>
@@ -720,9 +685,9 @@
         </div>
 
         <aside class="notes">
-          <strong>[5:20 – 6:20 · 60 seg] Apartado 2: Rastrea la Norma</strong><br>
-          • Señalar cómo el paquete recorre los 5 pasos (desde el diario oficial hasta la ficha con SHA-256 sin almacenar PDFs).<br>
-          • Destacar las 2 pestañas (Normas de El Peruano y Monitoreo en Prensa), los 5 filtros combinados y la vista <code>Analizar ficha →</code> con permalink.
+          <strong>[5:10 – 6:05 · 55 seg] Apartado 2: Rastrea la Norma</strong><br>
+          • Señalar cómo el paquete recorre lentamente los 5 pasos desde <em>El Peruano</em> hasta la ficha con SHA-256.<br>
+          • Contrastar los ejes <strong>Polity</strong> y <strong>Policy</strong> y las 2 pestañas (Normas + Filtros y Monitoreo en Prensa).
         </aside>
       </section>
 
@@ -738,130 +703,81 @@
             <p class="ed-sub">Infraestructura empírica con fichas metodológicas, políticas rectoras y balances de impacto.</p>
           </header>
 
-          <div class="sec-split sec-split--balanced">
-            <div class="ev-modules-col anim-support">
-              <div class="ev-kpi-strip">
-                <div class="ev-kpi-cell">
-                  <strong class="data-num" style="color:#78C2F4;" data-count-to="33">33</strong>
-                  <span>Fuentes maestras</span>
-                </div>
-                <div class="ev-kpi-cell">
-                  <strong class="data-num" style="color:#4CE0B3;" data-count-to="37">37</strong>
-                  <span>Fichas técnicas</span>
-                </div>
-                <div class="ev-kpi-cell">
-                  <strong class="data-num" style="color:#F0BB38;">51 / 38</strong>
-                  <span>CEPLAN (aprob./proc.)</span>
-                </div>
-                <div class="ev-kpi-cell">
-                  <strong class="data-num" style="color:#DF6A90;" data-count-to="27">27</strong>
-                  <span>Evaluaciones</span>
+          <div class="sec-split sec-split--balanced sec-split--spacious">
+            <div class="sec-services-stack sec-services-stack--large anim-support">
+              <div class="sec-service-row sec-service-row--lg">
+                <span class="sec-row-badge sec-row-badge--blue">Tab 1</span>
+                <div>
+                  <h3>Datos y Microdatos (33 fuentes + 37 fichas) + CKAN</h3>
+                  <p>4 bloques verificados (<em>Abiertos, Control, Think Tanks y Multilaterales</em>), portales CKAN y fichas técnicas metodológicas.</p>
                 </div>
               </div>
 
-              <div class="sec-services-stack sec-services-stack--compact">
-                <div class="sec-service-row">
-                  <span class="sec-row-badge sec-row-badge--blue">Tab 1</span>
-                  <div>
-                    <h3>Datos y Microdatos (33 fuentes en 4 bloques) + CKAN</h3>
-                    <p><em>Abiertos/Microdatos (9)</em>, <em>Control/Conflictividad (6)</em>, <em>Think Tanks (8)</em> y <em>Multilaterales (10)</em>, más acordeón CKAN de <strong>PCM, REUNIS y CDC</strong>.</p>
-                  </div>
+              <div class="sec-service-row sec-service-row--lg">
+                <span class="sec-row-badge sec-row-badge--gold">Tab 2</span>
+                <div>
+                  <h3>CEPLAN y Evaluaciones (27 públicas)</h3>
+                  <p>Registro SINAPLAN (51 aprobadas / 38 en proceso con Excel) y 27 evaluaciones de impacto, implementación, seguimiento y EDEP.</p>
                 </div>
+              </div>
 
-                <div class="sec-service-row">
-                  <span class="sec-row-badge sec-row-badge--green">Fichas (37)</span>
-                  <div>
-                    <h3>Fichas Técnicas Metodológicas (<code>?vista=polity&amp;ficha=...</code>)</h3>
-                    <p>Unidad de análisis, periodicidad, formatos (<code>.dta</code>, <code>.sav</code>, <code>.csv</code>), variables clave y <strong>llaves de cruce territorial</strong>.</p>
-                  </div>
-                </div>
-
-                <div class="sec-service-row">
-                  <span class="sec-row-badge sec-row-badge--gold">Tab 2</span>
-                  <div>
-                    <h3>CEPLAN y Evaluaciones (27 públicas)</h3>
-                    <p>Registro oficial SINAPLAN (con Excel descargable) + 27 evaluaciones (<em>Impacto 12</em>, <em>Implementación 6</em>, <em>Seguimiento 6</em>, <em>EDEP 3</em> en Juntos, Pensión 65, Cuna Más y Beca 18).</p>
-                  </div>
-                </div>
-
-                <div class="sec-service-row">
-                  <span class="sec-row-badge sec-row-badge--pink">Tab 3</span>
-                  <div>
-                    <h3>Alertas e Informes (59 registros)</h3>
-                    <p>Carrusel con <strong>50 alertas institucionales</strong> recientes y grilla de <strong>9 informes sectoriales</strong> (INEI, UNICEF, PNUD, Contraloría).</p>
-                  </div>
+              <div class="sec-service-row sec-service-row--lg">
+                <span class="sec-row-badge sec-row-badge--pink">Tab 3</span>
+                <div>
+                  <h3>Alertas e Informes (59 registros)</h3>
+                  <p>Carrusel con <strong>50 alertas institucionales</strong> recientes y grilla de <strong>9 informes sectoriales</strong> (INEI, UNICEF, PNUD, Contraloría).</p>
                 </div>
               </div>
             </div>
 
-            <div class="shot-plus-meta anim-support">
-              <figure class="app-shot-frame app-shot-frame--dark">
-                <div class="app-shot-chrome">
-                  <div class="app-shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="app-shot-url">apocuna.streamlit.app/?vista=polity</span>
-                  <span class="app-shot-tag">3 PESTAÑAS</span>
-                </div>
-                <div class="app-shot-viewport">
-                  <img src="assets/screens/03_datos.png" alt="Captura real del módulo Políticas y Datos Abiertos con sus 4 KPIs y catálogo unificado" width="764" height="510" />
-                </div>
-              </figure>
-
-              <div class="join-keys-bar">
-                <span class="join-keys-lbl">Llaves de cruce documentadas en cada ficha:</span>
-                <div class="join-keys-group">
-                  <span class="join-key-chip">UBIGEO</span>
-                  <span class="join-key-chip">CUI</span>
-                  <span class="join-key-chip">COD_MOD</span>
-                  <span class="join-key-chip">.dta · .sav · .csv</span>
-                </div>
+            <figure class="app-shot-frame app-shot-frame--dark app-shot-frame--tall anim-support">
+              <div class="app-shot-chrome">
+                <div class="app-shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="app-shot-url">apocuna.streamlit.app/?vista=polity</span>
+                <span class="app-shot-tag">3 PESTAÑAS</span>
               </div>
-            </div>
+              <div class="app-shot-viewport">
+                <img src="assets/screens/03_datos.png" alt="Captura real del módulo Políticas y Datos Abiertos con sus 4 KPIs y catálogo unificado" width="764" height="510" />
+              </div>
+            </figure>
           </div>
         </div>
 
         <aside class="notes">
-          <strong>[6:20 – 7:15 · 55 seg] Apartado 3: Políticas y Datos</strong><br>
-          • Explicar las 3 pestañas: <strong>Datos y Microdatos (33)</strong> con 4 bloques + CKAN, <strong>CEPLAN y Evaluaciones (27)</strong> con descarga SINAPLAN 51/38 y filtros de impacto/EDEP, y <strong>Alertas e Informes (59)</strong>.<br>
-          • Resaltar que las <strong>37 fichas técnicas</strong> documentan las llaves <code>UBIGEO</code>, <code>CUI</code> y <code>COD_MOD</code>.
+          <strong>[6:05 – 6:55 · 50 seg] Apartado 3: Políticas y Datos</strong><br>
+          • Recorrer sus 3 pestañas: <strong>Datos y Microdatos</strong>, <strong>CEPLAN y Evaluaciones</strong> y <strong>Alertas e Informes</strong> junto con la captura en vivo.
         </aside>
       </section>
 
       <!-- ===================================================================
-           SLIDE 9 — APARTADO 4: MONITOREO EL NIÑO (CLARO)
+           SLIDE 9 — APARTADO 4: TEMÁTICA VISORES DEL FEN (CLARO + MARCA DE AGUA)
            =================================================================== -->
       <section data-background-color="#FAF7E9" data-canvas-theme="light" data-slide-key="fen">
-        <div class="stage stage-pad surface-light">
+        <div class="stage stage-pad surface-light fen-watermarked-stage">
+          <img class="fen-watermark-bg" src="assets/fen_watermark.png" alt="" aria-hidden="true" />
+
           <header class="ed-header anim-lead">
             <div>
-              <h2 class="ed-title">4. Monitoreo El Niño: vigilancia climática y fiscal del FEN.</h2>
+              <h2 class="ed-title">4. TEMÁTICA · Visores del FEN.</h2>
             </div>
-            <p class="ed-sub">Conecta visores satelitales y oceanográficos en vivo con control del gasto y emergencias.</p>
+            <p class="ed-sub">Monitoreo satelital, radar de emergencias y presupuesto PP 0068 en vivo.</p>
           </header>
 
-          <div class="sec-split sec-split--balanced">
-            <div class="fen-light-stack anim-support">
-              <div class="sec-service-row sec-service-row--light">
+          <div class="sec-split sec-split--balanced sec-split--spacious">
+            <div class="fen-light-stack fen-light-stack--clean anim-support">
+              <div class="sec-service-row sec-service-row--light sec-service-row--titleonly">
                 <span class="sec-row-badge sec-row-badge--blue">Tab 1 · 5 Visores</span>
-                <div>
-                  <h3>Visores en Vivo en el Pacífico y Perú</h3>
-                  <p>Acceso directo a <strong>SENAMHI GOES-19</strong>, <strong>Windy (ECMWF/GFS)</strong>, <strong>ENFEN / IMARPE / NOAA</strong> (ICEN, Niño 1+2 y 3.4, ondas Kelvin), <strong>SUNASS CAMI Yaku</strong> (50 EPS) y <strong>SIGRID v3</strong> (SINPAD/COEN).</p>
-                </div>
+                <h3>Visores en Vivo en el Pacífico y Perú</h3>
               </div>
 
-              <div class="sec-service-row sec-service-row--light">
+              <div class="sec-service-row sec-service-row--light sec-service-row--titleonly">
                 <span class="sec-row-badge sec-row-badge--red">Tab 2 · Radar RSS</span>
-                <div>
-                  <h3>Radar Legal y Prensa (actualización cada 30 min)</h3>
-                  <p>Pipeline paralelo con dos columnas: <strong>Normas Oficiales</strong> (<em>El Peruano</em>, PCM, ANIN, ANA, INDECI, ENFEN) y <strong>Prensa Climática</strong> sobre lluvias y quebradas.</p>
-                </div>
+                <h3>Radar Legal y Prensa (actualización cada 30 min)</h3>
               </div>
 
-              <div class="sec-service-row sec-service-row--light">
+              <div class="sec-service-row sec-service-row--light sec-service-row--titleonly">
                 <span class="sec-row-badge sec-row-badge--green">Tab 3 · Presupuesto</span>
-                <div>
-                  <h3>4 Tarjetas de Impacto + Catálogo de 16 herramientas</h3>
-                  <p><strong>MEF Consulta Amigable PP 0068 (PREVAED)</strong>, <strong>Datos Abiertos / SINPAD</strong>, <strong>Contraloría y OECE</strong> y <strong>CDC MINSA / MIDAGRI</strong>, con vista dual <em>Tarjetas / Tabla</em> en 5 categorías.</p>
-                </div>
+                <h3>4 Tarjetas de Impacto + Catálogo de 16 herramientas</h3>
               </div>
 
               <div class="fen-agencies-row">
@@ -898,13 +814,13 @@
         </div>
 
         <aside class="notes">
-          <strong>[7:15 – 8:10 · 55 seg] Apartado 4: Monitoreo El Niño</strong><br>
-          • Explicar sus 3 bloques: <strong>5 Visores en Vivo</strong> (SENAMHI GOES-19, Windy, ENFEN, CAMI Yaku y SIGRID v3), <strong>Radar Legal y Prensa TTL 30m</strong> en dos columnas, y <strong>Presupuesto PP 0068 PREVAED + Catálogo de 16 plataformas</strong> (Tarjetas o Tabla exportable).
+          <strong>[6:55 – 7:45 · 50 seg] Apartado 4: Visores del FEN</strong><br>
+          • Presentar las 3 pestañas sobre el mapa térmico del Niño 1+2 / 3 / 3.4: 5 Visores en Vivo, Radar RSS cada 30 min y Catálogo de 16 herramientas + PP 0068 PREVAED.
         </aside>
       </section>
 
       <!-- ===================================================================
-           SLIDE 10 — APARTADO 5: BIBLIOTECA Y REVISTAS + MAQUETAS VIVAS (OSCURO)
+           SLIDE 10 — APARTADO 5: BIBLIOTECA Y REVISTAS + MAQUETAS ORIGINALES
            =================================================================== -->
       <section data-background-color="#121614" data-canvas-theme="dark" data-slide-key="lab">
         <div class="stage stage-pad surface-dark">
@@ -912,7 +828,7 @@
             <div>
               <h2 class="ed-title">5. Biblioteca y Revistas: hemeroteca y ensayos vivos.</h2>
             </div>
-            <p class="ed-sub"><strong class="data-num" style="color:#F0BB38;">12</strong> revistas, <strong class="data-num" style="color:#4CE0B3;">58</strong> papers, <strong class="data-num" style="color:#DF6A90;">7</strong> congresos y <strong class="data-num" style="color:#FAF7E9;">2</strong> maquetas interactivas.</p>
+            <p class="ed-sub"><strong class="data-num" style="color:#F0BB38;">12</strong> revistas, <strong class="data-num" style="color:#4CE0B3;">58</strong> papers, <strong class="data-num" style="color:#DF6A90;">7</strong> congresos y <strong class="data-num" style="color:#FAF7E9;">2</strong> maquetas HTML reales.</p>
           </header>
 
           <div class="lab-bar anim-support">
@@ -936,37 +852,28 @@
             </div>
 
             <span style="font-size:12.5px;font-weight:600;color:#ACBBB2;">
-              Atajos: <code class="data-num">1</code> · <code class="data-num">2</code> · <code class="data-num">3</code> · Rayos X <code class="data-num">X</code> · Casos <code class="data-num">C</code>
+              Atajos: <code class="data-num">1</code> · <code class="data-num">2</code> · <code class="data-num">3</code>
             </span>
           </div>
 
           <div class="lab-stage lab-stage--darkhost anim-support">
-            <!-- PANEL 0: PANORAMA DEL MÓDULO + CAPTURA REAL -->
+            <!-- PANEL 0: PANORAMA DEL MÓDULO (SUBTÍTULOS GRANDES EN VERDE / ROJO / NARANJA + CAPTURA) -->
             <div class="lab-panel" id="lab-panel-overview" data-lab-panel="overview">
               <div class="bib-overview-grid">
-                <div class="sec-services-stack sec-services-stack--lightpaper">
-                  <div class="sec-service-row sec-service-row--light">
+                <div class="sec-services-stack sec-services-stack--lightpaper sec-services-stack--titlecards">
+                  <div class="sec-service-row sec-service-row--light sec-service-row--bib sec-service-row--bib-green">
                     <span class="sec-row-badge sec-row-badge--green">Tab 1 · Revistas y Papers</span>
-                    <div>
-                      <h3>12 Revistas + 8 Papers curados + 50 OpenAlex</h3>
-                      <p>Radar Académico automatizado vía <strong>OpenAlex</strong> y catálogo de <strong>12 revistas de acceso abierto</strong> filtrable entre <em>Perú (3)</em> y <em>LatAm / Internacional (9)</em> (Saber Servir, CLAD, CIDE, PUCP, FLACSO, REAd).</p>
-                    </div>
+                    <h3>12 Revistas + 8 Papers curados + 50 OpenAlex</h3>
                   </div>
 
-                  <div class="sec-service-row sec-service-row--light">
-                    <span class="sec-row-badge sec-row-badge--pink">Tab 2 · Notas y Ensayos</span>
-                    <div>
-                      <h3>2 ensayos en APA 7 (&lt;1000 palabras) con maquetas vivas</h3>
-                      <p>La teoría política deja el PDF estático: artículos en Markdown embebidos con simuladores HTML/CSS/JS y GIF (<em>David Easton</em> y <em>Malestar → Justificación</em>). Cambia en las pestañas superiores para probarlos en vivo.</p>
-                    </div>
+                  <div class="sec-service-row sec-service-row--light sec-service-row--bib sec-service-row--bib-red">
+                    <span class="sec-row-badge sec-row-badge--red">Tab 2 · Notas y Ensayos</span>
+                    <h3>2 ensayos en APA 7 (&lt;1000 palabras) con maquetas vivas</h3>
                   </div>
 
-                  <div class="sec-service-row sec-service-row--light">
-                    <span class="sec-row-badge sec-row-badge--gold">Tab 3 · Congresos</span>
-                    <div>
-                      <h3>Congresos, Convocatorias y Memorias (7 + 17 alertas)</h3>
-                      <p>Carrusel con <strong>17 novedades y convocatorias</strong>, <strong>3 memorias de congresos</strong> iberoamericanos/nacionales y <strong>4 coloquios</strong> vigentes.</p>
-                    </div>
+                  <div class="sec-service-row sec-service-row--light sec-service-row--bib sec-service-row--bib-orange">
+                    <span class="sec-row-badge sec-row-badge--orange">Tab 3 · Congresos</span>
+                    <h3>Congresos, Convocatorias y Memorias (7 + 17 alertas)</h3>
                   </div>
                 </div>
 
@@ -983,122 +890,49 @@
               </div>
             </div>
 
-            <!-- PANEL 1: CAJA NEGRA DE DAVID EASTON -->
-            <div class="lab-panel" id="lab-panel-easton" data-lab-panel="easton" hidden>
-              <div class="lab-panel-head">
-                <div>
-                  <h3>Simulador sistémico: conversión estatal en el Perú</h3>
-                  <p>850 palabras · 9 fuentes APA 7 · Contraste entre sistema cerrado y anatomía interna.</p>
-                </div>
-                <button type="button" class="xray-btn" id="ed-xray-btn" aria-pressed="true">
-                  <svg class="ui-ico" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  <span id="ed-xray-label">Rayos X activo</span>
-                </button>
-              </div>
-
-              <div class="easton-circuit">
-                <div class="easton-col">
-                  <span class="easton-col-label">Insumos</span>
-                  <div class="easton-node-item">Demandas ciudadanas</div>
-                  <div class="easton-node-item">Apoyo específico y difuso</div>
-                </div>
-
-                <div class="easton-col easton-col--custodios">
-                  <span class="easton-col-label">Custodios</span>
-                  <div class="easton-node-item">Partidos, Parlamento, Gremios</div>
-                  <div class="easton-node-item">Filtro contra sobrecarga</div>
-                </div>
-
-                <div class="easton-box" id="ed-easton-box" data-xray="true">
-                  <div class="easton-closed-layer">
-                    <span class="data-num" style="font-size:12px;color:#F0BB38;">SISTEMA CERRADO</span>
-                    <strong style="font-family:var(--font-display);font-size:21px;">«Caja negra» estatal</strong>
-                    <span style="font-size:13px;color:#ACBBB2;max-width:26ch;">Solo muestra entradas y salidas sin explicar los bloqueos de conversión.</span>
+            <!-- PANEL 1: MAQUETA ORIGINAL HTML EN MINIATURA — DAVID EASTON -->
+            <div class="lab-panel lab-panel--iframe" id="lab-panel-easton" data-lab-panel="easton" hidden>
+              <div class="maqueta-mini-layout">
+                <aside class="maqueta-mini-aside">
+                  <div>
+                    <span class="maqueta-pill">Maqueta HTML original</span>
+                    <h3>La «caja negra» de David Easton</h3>
+                    <p>Ensayo de 850 palabras · 9 fuentes APA 7. Versión interactiva embebida en miniatura para probar entradas, custodios, Rayos X y fugas en vivo.</p>
                   </div>
-
-                  <div class="easton-xray-layer" id="ed-easton-xray">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <span style="font-size:12px;font-weight:700;color:#F0BB38;">Corte Rayos X · Conversión interna</span>
-                      <span class="data-num" style="font-size:11px;color:#4CE0B3;">Easton (1966, 1999)</span>
-                    </div>
-                    <div class="xray-cells">
-                      <div class="xray-item">
-                        <strong>Priorización</strong>
-                        <span>Ventanas de oportunidad e agenda institucional</span>
-                      </div>
-                      <div class="xray-item">
-                        <strong>Servicio civil</strong>
-                        <span>Capacidad burocrática e infraestructura técnica</span>
-                      </div>
-                      <div class="xray-item xray-item--gold">
-                        <strong>Co-insumos</strong>
-                        <span>Pugna Ejecutivo–Congreso y tensiones internas</span>
-                      </div>
-                      <div class="xray-item xray-item--leak">
-                        <strong>Fugas por corrupción</strong>
-                        <span>Pérdida estructural que deprime el producto</span>
-                      </div>
-                    </div>
+                  <div class="maqueta-aside-foot">
+                    <code>assets/maquetas/easton.html</code>
                   </div>
+                </aside>
+                <div class="maqueta-mini-viewport">
+                  <iframe class="maqueta-mini-iframe" src="assets/maquetas/easton.html" title="Maqueta HTML interactiva original: La caja negra de David Easton" loading="lazy"></iframe>
                 </div>
-
-                <div class="easton-col easton-col--productos">
-                  <span class="easton-col-label">Productos</span>
-                  <div class="easton-node-item">Políticas públicas</div>
-                  <div class="easton-node-item" style="color:#D93829;border-color:rgba(217,56,41,0.4);">Fracaso del producto</div>
-                </div>
-              </div>
-
-              <div class="easton-feedback-bar">
-                <span><strong>Circuito de retroalimentación:</strong> cuando falla la conversión, se agota el apoyo específico y se erosiona la legitimidad difusa.</span>
-                <span style="font-weight:700;color:#B23A64;">Simulador HTML + GIF</span>
               </div>
             </div>
 
-            <!-- PANEL 2: TRADUCCIÓN POLÍTICA -->
-            <div class="lab-panel" id="lab-panel-traduccion" data-lab-panel="traduccion" hidden>
-              <div class="lab-panel-head">
-                <div>
-                  <h3>Del malestar social a la justificación científica</h3>
-                  <p>955 palabras · 15 fuentes APA 7 · Tres casos empíricos latinoamericanos.</p>
+            <!-- PANEL 2: MAQUETA ORIGINAL HTML EN MINIATURA — TRADUCCIÓN POLÍTICA -->
+            <div class="lab-panel lab-panel--iframe" id="lab-panel-traduccion" data-lab-panel="traduccion" hidden>
+              <div class="maqueta-mini-layout">
+                <aside class="maqueta-mini-aside">
+                  <div>
+                    <span class="maqueta-pill maqueta-pill--green">Maqueta HTML original</span>
+                    <h3>Del malestar social a la justificación científica</h3>
+                    <p>Ensayo de 955 palabras · 15 fuentes APA 7. Laboratorio interactivo original sobre Medellín, Zautla y Tucumán.</p>
+                  </div>
+                  <div class="maqueta-aside-foot">
+                    <code>assets/maquetas/traduccion.html</code>
+                  </div>
+                </aside>
+                <div class="maqueta-mini-viewport">
+                  <iframe class="maqueta-mini-iframe" src="assets/maquetas/traduccion.html" title="Maqueta HTML interactiva original: Laboratorio de Traducción Política" loading="lazy"></iframe>
                 </div>
-                <div class="case-switcher" role="group" aria-label="Casos empíricos latinoamericanos">
-                  <button type="button" class="case-btn" data-ed-case="medellin" aria-pressed="true">Medellín</button>
-                  <button type="button" class="case-btn" data-ed-case="zautla" aria-pressed="false">Zautla</button>
-                  <button type="button" class="case-btn" data-ed-case="tucuman" aria-pressed="false">Tucumán</button>
-                </div>
-              </div>
-
-              <div class="tr-steps-grid">
-                <article class="tr-step-panel">
-                  <span class="tr-step-phase">Paso 1 · Radar social</span>
-                  <h4 id="ed-tr-s1-title">Quejas por avalúos en La Paralela</h4>
-                  <p id="ed-tr-s1-desc">Malestar vecinal fragmentado frente al desplazamiento involuntario por obra pública urbana.</p>
-                </article>
-                <article class="tr-step-panel">
-                  <span class="tr-step-phase">Paso 2 · Mesa del politólogo</span>
-                  <h4 id="ed-tr-s2-title">Cruce con DANE y densidad institucional</h4>
-                  <p id="ed-tr-s2-desc">Contraste con déficit habitacional urbano y redes institucionales sin caer en tautologías.</p>
-                </article>
-                <article class="tr-step-panel">
-                  <span class="tr-step-phase">Paso 3 · Justificación científica</span>
-                  <h4 id="ed-tr-s3-title">Relevancia empírica y práctica</h4>
-                  <p id="ed-tr-s3-desc">Delimita responsabilidad causal, competencias estatales y vacío teórico investigable.</p>
-                </article>
-              </div>
-
-              <div class="tr-citation-foot">
-                <span id="ed-tr-citation">Gómez &amp; Mayorga Martínez (2021) · Gestión y Política Pública, 30(1), 31–60.</span>
-                <span style="font-weight:700;color:#12624B;">Blumer · Gusfield · Majone · Pérez-Liñán</span>
               </div>
             </div>
           </div>
         </div>
 
         <aside class="notes">
-          <strong>[8:10 – 9:20 · 70 seg] Apartado 5: Biblioteca y Revistas</strong><br>
-          • Explicar las 3 subpestañas: <strong>Revistas y Papers</strong> (12 revistas + 8 curados + 50 OpenAlex), <strong>Notas y Ensayos (2 maquetas)</strong> y <strong>Congresos y Memorias</strong>.<br>
-          • Pulsar <code>2</code> y <code>X</code> para demostrar la <em>Caja Negra de David Easton</em> y <code>3</code> / <code>C</code> para los casos de <em>Medellín, Zautla y Tucumán</em>.
+          <strong>[7:45 – 8:50 · 65 seg] Apartado 5: Biblioteca y Revistas</strong><br>
+          • Explicar las 3 subpestañas y luego pulsar <code>2</code> y <code>3</code> para mostrar las maquetas HTML originales reales de Apocuna funcionando en vivo en miniatura.
         </aside>
       </section>
 
@@ -1132,140 +966,263 @@
             </div>
           </div>
 
-          <div class="academy-right">
-            <div class="academy-ledger-row anim-support">
+          <div class="academy-right academy-right--titleonly">
+            <div class="academy-ledger-row academy-ledger-row--lg anim-support">
               <div class="academy-num" style="color:#2775AA;" data-count-to="11">11</div>
-              <div>
-                <h3>Tab 1 · Sistemas Administrativos del Estado (LOPE)</h3>
-                <p>Guías breves y normativa rectora bajo la Ley N° 29158: Presupuesto (D.L. 1440), Modernización al 2030, SINAPLAN/CEPLAN, Invierte.pe, Control, SERVIR, Abastecimiento, Tesorería, Contabilidad, Endeudamiento y Defensa Jurídica.</p>
-              </div>
+              <h3>Tab 1 · Sistemas Administrativos del Estado (LOPE)</h3>
             </div>
 
-            <div class="academy-ledger-row anim-support">
+            <div class="academy-ledger-row academy-ledger-row--lg anim-support">
               <div class="academy-num" style="color:#1B8668;" data-count-to="12">12</div>
-              <div>
-                <h3>Tab 2 · Cursos Abiertos y Especialización</h3>
-                <p>Catálogo filtrable por modalidad y costo: <strong>5 cursos de MIT OpenCourseWare</strong> más programas de <strong>ENAP-SERVIR, BID, CEPAL, Banco Mundial, Santander, Coursera y La Datáfora</strong>.</p>
-              </div>
+              <h3>Tab 2 · Cursos Abiertos y Especialización</h3>
             </div>
 
-            <div class="academy-ledger-row anim-support">
+            <div class="academy-ledger-row academy-ledger-row--lg anim-support">
               <div class="academy-num" style="color:#8C5E00;">3</div>
-              <div>
-                <h3>Caja de Herramientas Metodológicas</h3>
-                <p>Guías prácticas aplicadas de programación estadística en <strong>R</strong>, análisis en <strong>Python</strong> (microdatos ENAHO / ESCALE) y <strong>evaluación de impacto</strong>.</p>
-              </div>
+              <h3>Caja de Herramientas Metodológicas (R, Python y Evaluación)</h3>
             </div>
 
-            <div class="academy-ledger-row anim-support">
+            <div class="academy-ledger-row academy-ledger-row--lg anim-support">
               <div class="academy-num" style="color:#B23A64;">2</div>
-              <div>
-                <h3>Tab 3 · Becas, Movilidad y Colegiatura</h3>
-                <p>Portales verificados de <strong>PRONABEC</strong> y movilidad juvenil <strong>SENAJU</strong>, junto con información institucional del <strong>Colegio de Politólogos del Perú (CPOL)</strong>.</p>
-              </div>
+              <h3>Tab 3 · Becas, Movilidad y Colegiatura (CPOL)</h3>
             </div>
           </div>
         </div>
 
         <aside class="notes">
-          <strong>[9:20 – 10:10 · 50 seg] Apartado 6: Escuela y Becas</strong><br>
-          • Recorrer las 3 pestañas reales: <strong>11 Sistemas LOPE</strong>, <strong>12 Cursos Abiertos</strong> (incluidos 5 de MIT OCW) + <strong>3 Guías Técnicas en R, Python y evaluación</strong>, y <strong>2 portales de becas (PRONABEC/SENAJU) + CPOL</strong>.
+          <strong>[8:50 – 9:35 · 45 seg] Apartado 6: Escuela y Becas</strong><br>
+          • Recorrer de un vistazo sus cuatro ejes: <strong>11 Sistemas LOPE</strong>, <strong>12 Cursos Abiertos</strong>, <strong>3 Guías Técnicas</strong> y <strong>2 Portales de Becas + CPOL</strong>.
         </aside>
       </section>
 
       <!-- ===================================================================
-           SLIDE 12 — APARTADO 7: SOBRE APOCUNA + CIERRE Y QR EN VIVO (OSCURO)
+           SLIDE 12 — APARTADO 7: SOBRE APOCUNA (TRANSPARENCIA, MANUAL Y LEYENDA)
            =================================================================== -->
       <section data-background-color="#121614" data-canvas-theme="dark" data-slide-key="about">
         <div class="stage stage-pad surface-dark">
-          <header class="ed-header anim-lead" style="padding-bottom:14px;">
+          <header class="ed-header anim-lead">
             <div>
-              <h2 class="ed-title">7. Sobre Apocuna: transparencia, manual y acceso en vivo.</h2>
+              <h2 class="ed-title">7. Sobre Apocuna: identidad, manual de uso y leyenda.</h2>
             </div>
-            <p class="ed-sub">Respaldo metodológico, gramática visual y doble despliegue público listo para usar hoy.</p>
+            <p class="ed-sub">Transparencia institucional y guía visual para navegar toda la plataforma.</p>
           </header>
 
-          <div class="about-final-grid">
-            <div class="about-tabs-stack anim-support">
-              <div class="about-card-row">
+          <div class="sec-split sec-split--balanced sec-split--spacious">
+            <div class="sec-services-stack sec-services-stack--large anim-support">
+              <div class="about-card-row about-card-row--lg">
                 <span class="sec-row-badge sec-row-badge--blue">Tab 1 · Identidad</span>
-                <div>
-                  <h3>Misión, Visión, 4 Pilares Fundacionales y Equipo APA 7</h3>
-                  <p>Historia de los <em>Apocuna</em> y <em>quipucamayoc</em>, tríada <em>Polity / Politics / Policy</em>, mapeo en 3 niveles, referencias en <strong>APA 7.ª ed.</strong> y equipo coordinador.</p>
-                </div>
+                <h3>Misión, Visión, 4 Pilares Fundacionales y Equipo APA 7</h3>
               </div>
 
-              <div class="about-card-row">
-                <span class="sec-row-badge sec-row-badge--green">Tab 2 · Manual Breve</span>
-                <div>
-                  <h3>Guía operativa y sistema de <em>Permalinks</em></h3>
-                  <p>Manual paso a paso de cada módulo y URLs directas compartibles (<code style="white-space:nowrap;">?vista=normas_comentadas</code> y <code style="white-space:nowrap;">?vista=polity&amp;ficha=...</code>).</p>
-                </div>
+              <div class="about-card-row about-card-row--lg">
+                <span class="sec-row-badge sec-row-badge--green">Tab 2 · Manual de Uso</span>
+                <h3>Manual breve de uso por módulos y sistema de <em>Permalinks</em></h3>
               </div>
 
-              <div class="about-card-row">
+              <div class="about-card-row about-card-row--lg">
                 <span class="sec-row-badge sec-row-badge--gold">Tab 3 · Leyenda</span>
-                <div>
-                  <h3>Gramática visual unificada en 4 familias de etiquetas</h3>
-                  <p><strong>01</strong> Tipo de recurso · <strong>02</strong> Frecuencia y gratuidad · <strong>03</strong> Ejes <code>POLITY/POLICY</code> y dominios FEN · <strong>04</strong> Trazabilidad (<code>REVISADO</code>, <code>BORRADOR IA</code>, <code>SHA-256</code>).</p>
-                </div>
-              </div>
-
-              <div class="about-audit-strip">
-                <div class="audit-pill"><strong class="data-num">80</strong><span>enlaces verificados HTTP</span></div>
-                <div class="audit-pill"><code>validar_datos.py</code><span>11 JSONs validados en CI</span></div>
-                <div class="audit-pill"><code>XSRF · CORS</code><span>sanitización estricta</span></div>
+                <h3>Leyenda oficial de etiquetas en 4 familias visuales</h3>
               </div>
             </div>
 
-            <div class="about-right-col anim-support">
-              <figure class="app-shot-frame app-shot-frame--dark app-shot-frame--compact">
-                <div class="app-shot-chrome">
-                  <div class="app-shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="app-shot-url">apocuna.streamlit.app · Sobre Apocuna</span>
-                  <span class="app-shot-tag">3 PESTAÑAS</span>
-                </div>
-                <div class="app-shot-viewport">
-                  <img src="assets/screens/07_sobre.png" alt="Captura real de Sobre Apocuna mostrando las pestañas Identidad y Propósito, Manual Breve y Leyenda de Etiquetas" width="764" height="510" />
-                </div>
-              </figure>
+            <figure class="app-shot-frame app-shot-frame--dark app-shot-frame--tall anim-support">
+              <div class="app-shot-chrome">
+                <div class="app-shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="app-shot-url">apocuna.streamlit.app · Sobre Apocuna</span>
+                <span class="app-shot-tag">3 PESTAÑAS</span>
+              </div>
+              <div class="app-shot-viewport">
+                <img src="assets/screens/07_sobre.png" alt="Captura real de Sobre Apocuna mostrando las pestañas Identidad y Propósito, Manual Breve y Leyenda de Etiquetas" width="764" height="510" />
+              </div>
+            </figure>
+          </div>
+        </div>
 
-              <article class="about-qr-card">
-                <svg class="about-qr-kene-svg" id="about-kene-border" viewBox="0 0 520 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                  <rect x="2" y="2" width="516" height="176" rx="14" stroke="#F0BB38" stroke-width="1.2" stroke-opacity="0.22" />
-                  <rect class="about-kene-draw" x="2" y="2" width="516" height="176" rx="14" stroke="#F0BB38" stroke-width="1.8" stroke-opacity="0.82" />
+        <aside class="notes">
+          <strong>[9:35 – 10:15 · 40 seg] Apartado 7: Sobre Apocuna</strong><br>
+          • Explicar cómo <strong>Sobre Apocuna</strong> reúne la identidad institucional, el <strong>manual de uso</strong> paso a paso y la <strong>leyenda de etiquetas</strong> en 4 familias para leer cualquier tarjeta del sitio.
+        </aside>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 13 — BENTO EDITORIAL APOCUNA + QR EN VIVO (ESTILO APPLE)
+           =================================================================== -->
+      <section data-background-color="#FAF7E9" data-canvas-theme="light" data-slide-key="bento">
+        <div class="stage bento-stage surface-light">
+          <div class="bento-head-row anim-lead">
+            <h2>Apocuna Hub en cifras</h2>
+            <span>Resumen integral del observatorio · Acceso abierto</span>
+          </div>
+
+          <div class="bento-matrix">
+            <!-- 1. Escuela: 12 cursos + 2 becas + 3 ejes LOPE -->
+            <article class="bento-tile bt-escuela anim-bento">
+              <div class="bt-tri">
+                <div>
+                  <div class="bt-num" style="font-size:30px;color:#2775AA;">12</div>
+                  <div class="bt-lbl">Cursos</div>
+                </div>
+                <div>
+                  <div class="bt-num" style="font-size:30px;color:#B23A64;">2</div>
+                  <div class="bt-lbl">Becas</div>
+                </div>
+                <div>
+                  <div class="bt-num" style="font-size:30px;color:#1B8668;">3</div>
+                  <div class="bt-lbl">Ejes LOPE</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. 80 Enlaces auditados -->
+            <article class="bento-tile bt-enlaces anim-bento">
+              <div class="bt-num" style="font-size:40px;color:#FAF7E9;" data-count-to="80">80</div>
+              <div class="bt-lbl">Enlaces públicos auditados y verificados</div>
+            </article>
+
+            <!-- 3. 37 fichas técnicas y 33 fuentes curadas -->
+            <article class="bento-tile bt-fichas anim-bento">
+              <div style="display:flex;align-items:baseline;justify-content:center;gap:14px;">
+                <div>
+                  <div class="bt-num" style="font-size:44px;color:#2775AA;" data-count-to="37">37</div>
+                  <div class="bt-lbl">Fichas técnicas</div>
+                </div>
+                <span style="font-size:22px;font-weight:700;color:#525B55;">+</span>
+                <div>
+                  <div class="bt-num" style="font-size:44px;color:#1B8668;" data-count-to="33">33</div>
+                  <div class="bt-lbl">Fuentes curadas</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. 20 Políticas Nacionales CEPLAN + 27 evaluaciones -->
+            <article class="bento-tile bt-ceplan anim-bento">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                  <div class="bt-num" style="font-size:34px;color:#2775AA;">20</div>
+                  <div class="bt-lbl">Políticas CEPLAN</div>
+                </div>
+                <div>
+                  <div class="bt-num" style="font-size:34px;color:#1B8668;">27</div>
+                  <div class="bt-lbl">Evaluaciones</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. 19 tipos normativos diarios (Polity / Policy) -->
+            <article class="bento-tile bt-normas anim-bento">
+              <div>
+                <div class="bt-num" style="font-size:48px;color:#121614;" data-count-to="19">19</div>
+                <div class="bt-lbl" style="margin-top:6px;">Tipos normativos diarios clasificados</div>
+              </div>
+              <div class="bt-dual-chips">
+                <div class="bt-axis-chip">
+                  <span>Eje</span>
+                  <strong style="color:#78C2F4;">POLITY</strong>
+                </div>
+                <div class="bt-axis-chip">
+                  <span>Eje</span>
+                  <strong style="color:#4CE0B3;">POLICY</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Módulo Central Protagonista: APOCUNA HUB -->
+            <article class="bento-tile bt-hero anim-bento">
+              <div class="bt-hero-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="Isotipo Apocuna Hub">
+                  <rect x="2" y="2" width="116" height="116" fill="#FAF7E9" stroke="#171B18" stroke-width="4"/>
+                  <rect x="10" y="10" width="100" height="100" fill="#FAF7E9" stroke="#171B18" stroke-width="3"/>
+                  <polygon points="13,13 60,13 60,60 13,60" fill="#2775AA"/>
+                  <polygon points="60,13 107,13 107,60 60,60" fill="#DF6A90"/>
+                  <polygon points="13,60 107,60 107,107 13,107" fill="#1B8668"/>
+                  <line x1="60" y1="10" x2="60" y2="60" stroke="#171B18" stroke-width="3"/>
+                  <line x1="10" y1="60" x2="110" y2="60" stroke="#171B18" stroke-width="3"/>
+                  <polygon points="60,18 72,18 72,30 84,30 84,42 96,42 96,54 102,54 102,66 96,66 96,78 84,78 84,90 72,90 72,102 48,102 48,90 36,90 36,78 24,78 24,66 18,66 18,54 24,54 24,42 36,42 36,30 48,30 48,18" fill="#FAF7E9" stroke="#171B18" stroke-width="3" stroke-linejoin="miter"/>
+                  <polygon points="60,28 66,28 66,38 76,38 76,48 86,48 86,56 92,56 92,64 86,64 86,72 76,72 76,82 66,82 66,92 54,92 54,82 44,82 44,72 34,72 34,64 28,64 28,56 34,56 34,48 44,48 44,38 54,38 54,28" fill="#F0BB38" stroke="#171B18" stroke-width="3" stroke-linejoin="miter"/>
+                  <polygon points="54,42 66,42 66,54 78,54 78,66 66,66 66,78 54,78 54,66 42,66 42,54 54,54" fill="#FAF7E9" stroke="#171B18" stroke-width="2.8" stroke-linejoin="miter"/>
+                  <rect x="55" y="55" width="10" height="10" fill="#D93829" stroke="#171B18" stroke-width="2.2"/>
                 </svg>
+              </div>
+              <h3 class="bt-hero-title">APOCUNA HUB<span class="dot-policy">.</span></h3>
+              <p class="bt-hero-sub">Todo el ecosistema público peruano en un solo lugar</p>
+              <div class="kene-strip" style="max-width:220px;height:6px;" aria-hidden="true">
+                <span class="ks-blue"></span>
+                <span class="ks-green"></span>
+                <span class="ks-gold"></span>
+                <span class="ks-pink"></span>
+                <span class="ks-blue"></span>
+                <span class="ks-green"></span>
+              </div>
+            </article>
 
-                <div class="about-qr-copy">
-                  <span class="about-qr-kicker">
-                    <i class="live-pulse-dot" aria-hidden="true"></i>
-                    Acceso inmediato y gratuito
-                  </span>
-                  <h3>Escanea y explora Apocuna Hub hoy</h3>
-                  <div class="data-num about-qr-urls">
-                    <span>App: https://apocuna.streamlit.app/</span>
-                    <span>Portal SEO: https://dase1nn.github.io/Apocuna/</span>
-                  </div>
-                  <div class="kene-strip" style="height:5px;max-width:210px;margin-top:4px;" aria-hidden="true">
-                    <span class="ks-blue"></span><span class="ks-green"></span><span class="ks-gold"></span><span class="ks-pink"></span><span class="ks-blue"></span><span class="ks-green"></span>
+            <!-- 7. 16 Herramientas maestras El Niño + Radar vivo -->
+            <article class="bento-tile bt-fen anim-bento">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="bt-num" style="font-size:40px;color:#7A5100;" data-count-to="16">16</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#B4271A;">
+                  <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><circle cx="12" cy="12" r="2"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
+                  Radar vivo
+                </span>
+              </div>
+              <div class="bt-lbl">Herramientas maestras El Niño + PP 0068 PREVAED</div>
+            </article>
+
+            <!-- 8. 58 papers + 12 revistas indexadas -->
+            <article class="bento-tile bt-biblioteca anim-bento">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;">
+                <div>
+                  <div class="bt-num" style="font-size:36px;color:#B23A64;" data-count-to="58">58</div>
+                  <div class="bt-lbl">Papers</div>
+                </div>
+                <div>
+                  <div class="bt-num" style="font-size:36px;color:#1B8668;">12</div>
+                  <div class="bt-lbl">Revistas indexadas</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9. 2 ensayos interactivos con maquetas vivas -->
+            <article class="bento-tile bt-maquetas anim-bento">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+                <div>
+                  <div class="bt-num" style="font-size:50px;color:#B23A64;">2</div>
+                  <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:#121614;margin-top:4px;line-height:1.15;">
+                    Ensayos interactivos<br>con maquetas vivas
                   </div>
                 </div>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <span style="font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:10px;background:#F2EFE0;border:1px solid rgba(18,22,20,0.14);">Caja Negra de David Easton</span>
+                  <span style="font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:10px;background:#F2EFE0;border:1px solid rgba(18,22,20,0.14);">Malestar → Justificación Científica</span>
+                </div>
+              </div>
+            </article>
 
+            <!-- 10. Cierre + Código QR Vectorial Real -->
+            <article class="bento-tile bt-qr anim-bento">
+              <div class="bt-qr-wrap">
+                <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                  <span style="font-size:12.5px;font-weight:700;color:#F0BB38;">Acceso inmediato en vivo</span>
+                  <h3 style="font-family:var(--font-display);font-size:23px;font-weight:800;color:#FAF7E9;line-height:1.15;">Escanea y explora Apocuna Hub hoy</h3>
+                  <div class="data-num" style="font-size:12px;color:#E1E7E3;display:flex;flex-direction:column;gap:2px;margin-top:2px;">
+                    <span>App: https://apocuna.streamlit.app/</span>
+                    <span style="color:#ACBBB2;">SEO: https://dase1nn.github.io/Apocuna/</span>
+                  </div>
+                </div>
                 <div class="bt-qr-code-box">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="Código QR hacia https://apocuna.streamlit.app/">
                     <path fill="#FAF7E9" d="M0 0h33v33h-33z"/>
                     <path stroke="#121614" d="M2 2.5h7m4 0h1m2 0h1m7 0h7m-29 1h1m5 0h1m1 0h3m1 0h3m1 0h2m1 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h4m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m4 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h3m1 0h3m3 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m3 0h1m3 0h3m-20 1h1m1 0h4m1 0h1m2 0h3m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m-24 1h2m1 0h1m2 0h5m4 0h1m3 0h5m-26 1h1m2 0h6m1 0h4m2 0h1m1 0h3m1 0h1m1 0h1m-27 1h2m5 0h1m3 0h1m1 0h2m1 0h2m1 0h2m4 0h1m2 0h1m-29 1h2m1 0h4m5 0h3m1 0h1m4 0h2m4 0h1m-28 1h3m6 0h3m4 0h1m5 0h1m1 0h1m1 0h3m-29 1h1m1 0h6m1 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m2 0h1m-29 1h2m5 0h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h4m-26 1h6m3 0h4m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m-28 1h2m2 0h1m4 0h1m4 0h1m2 0h3m4 0h1m-25 1h3m3 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h2m3 0h2m2 0h1m-29 1h3m1 0h1m2 0h5m2 0h3m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-29 1h3m2 0h2m1 0h6m2 0h2m1 0h8m-19 1h4m2 0h5m1 0h1m3 0h4m-28 1h7m3 0h1m4 0h2m2 0h2m1 0h1m1 0h1m1 0h1m-27 1h1m5 0h1m1 0h4m1 0h1m2 0h2m1 0h2m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h10m-25 1h1m1 0h3m1 0h1m1 0h1m3 0h3m2 0h2m4 0h1m2 0h2m-28 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h3m2 0h2m1 0h2m2 0h2m-29 1h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m4 0h3m1 0h1m-29 1h7m4 0h1m1 0h1m1 0h1m3 0h2m2 0h2"/>
                   </svg>
                 </div>
-              </article>
-            </div>
+              </div>
+            </article>
           </div>
         </div>
 
         <aside class="notes">
-          <strong>[10:10 – 11:15 · 65 seg] Apartado 7: Sobre Apocuna + Cierre y QR</strong><br>
-          • Explicar las 3 pestañas de <strong>Sobre Apocuna</strong>: <em>Identidad y Propósito</em> (incl. APA 7 y equipo), <em>Manual Breve + Permalinks</em> y <em>Leyenda de Etiquetas (4 familias)</em>.<br>
-          • Subrayar los <strong>80 enlaces verificados</strong>, <code>validar_datos.py</code> y la doble puerta pública (<code>apocuna.streamlit.app</code> + <code>dase1nn.github.io/Apocuna/</code>) mientras el público escanea el QR.
+          <strong>[10:15 – 11:05 · 50 seg] Resumen Bento y Cierre</strong><br>
+          • Dejar el resumen numérico en pantalla mientras se invita al público a escanear el código QR hacia <code>apocuna.streamlit.app</code>.<br>
+          • <em>Cierre:</em> «80 enlaces auditados, 37 fichas técnicas, 20 políticas nacionales, 19 tipos normativos al día y teoría política interactiva. Muchas gracias.»
         </aside>
       </section>
 
@@ -1277,13 +1234,13 @@
     <div class="fallback-progress"><div class="fallback-progress-fill" id="fallback-progress-fill"></div></div>
     <div class="fallback-nav">
       <button type="button" class="fallback-nav-btn" id="fallback-prev" aria-label="Slide anterior">←</button>
-      <span class="fallback-nav-btn" id="fallback-counter">1 / 12</span>
+      <span class="fallback-nav-btn" id="fallback-counter">1 / 13</span>
       <button type="button" class="fallback-nav-btn" id="fallback-next" aria-label="Siguiente slide">→</button>
       <button type="button" class="fallback-nav-btn" id="fallback-notes-btn">Notas [S]</button>
     </div>
     <div class="fallback-notes-drawer" id="fallback-notes-drawer" role="dialog" aria-label="Notas del orador">
       <div class="fallback-notes-head">
-        <span id="fallback-notes-slide">NOTAS · SLIDE 1 / 12</span>
+        <span id="fallback-notes-slide">NOTAS · SLIDE 1 / 13</span>
         <span id="fallback-notes-timer">00:00</span>
       </div>
       <div id="fallback-notes-body"></div>
@@ -1294,6 +1251,6 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
   <script src="js/vendor/anime.umd.min.js"></script>
-  <script src="js/apocuna-motion.js?v=10"></script>
+  <script src="js/apocuna-motion.js?v=11"></script>
 </body>
 </html>

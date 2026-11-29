@@ -289,7 +289,7 @@
               trackLoop(
                 window.anime.animate(pkt, {
                   cx: [60, 940],
-                  duration: 7600,
+                  duration: 18500,
                   ease: "inOutSine",
                   loop: true,
                   onUpdate: function () {
@@ -304,7 +304,7 @@
                 window.anime.animate(haloState, {
                   r: [8, 12.5, 8],
                   op: [0.32, 0.12, 0.32],
-                  duration: 2400,
+                  duration: 3600,
                   ease: "inOutSine",
                   loop: true,
                   onUpdate: function () {
@@ -320,18 +320,18 @@
     }
 
     if (key === "datos") {
-      var keyChips = slideEl.querySelectorAll(".join-key-chip");
-      if (keyChips.length) {
+      var datosRows = slideEl.querySelectorAll(".sec-service-row");
+      if (datosRows.length) {
         trackLoop(
-          window.anime.animate(keyChips, {
+          window.anime.animate(datosRows, {
             borderColor: [
-              "rgba(120, 194, 244, 0.34)",
-              "rgba(76, 224, 179, 0.78)",
-              "rgba(120, 194, 244, 0.34)"
+              "rgba(250, 247, 233, 0.16)",
+              "rgba(76, 224, 179, 0.45)",
+              "rgba(250, 247, 233, 0.16)"
             ],
-            duration: 5000,
+            duration: 5800,
             ease: "inOutSine",
-            delay: window.anime.stagger(650),
+            delay: window.anime.stagger(800),
             loop: true
           })
         );
@@ -377,42 +377,33 @@
     }
 
     if (key === "about") {
-      var aboutStroke = slideEl.querySelector("#about-kene-border .about-kene-draw");
-      if (aboutStroke && window.anime.svg && typeof window.anime.svg.createDrawable === "function") {
-        var aboutDrawables = window.anime.svg.createDrawable(aboutStroke);
-        tl.add(aboutDrawables, {
-          draw: ["0 0", "0 1"],
-          duration: 720,
-          ease: "outQuart",
-          onComplete: function () {
-            if (currentSlideIndex !== 11 || prefersReducedMotion()) return;
-            var loopAbout = window.anime.svg.createDrawable(aboutStroke);
-            trackLoop(
-              window.anime.animate(loopAbout, {
-                draw: ["0 0", "0 1", "1 1"],
-                duration: 7500,
-                ease: "inOutSine",
-                loop: true
-              })
-            );
-          }
-        }, 140);
-      }
-      var auditPills = slideEl.querySelectorAll(".audit-pill");
-      if (auditPills.length) {
+      var aboutRows = slideEl.querySelectorAll(".about-card-row");
+      if (aboutRows.length) {
         trackLoop(
-          window.anime.animate(auditPills, {
+          window.anime.animate(aboutRows, {
             borderColor: [
               "rgba(250, 247, 233, 0.16)",
-              "rgba(76, 224, 179, 0.5)",
+              "rgba(240, 187, 56, 0.46)",
               "rgba(250, 247, 233, 0.16)"
             ],
-            duration: 5400,
+            duration: 5600,
             ease: "inOutSine",
-            delay: window.anime.stagger(750),
+            delay: window.anime.stagger(800),
             loop: true
           })
         );
+      }
+    }
+
+    if (key === "bento") {
+      var tiles = slideEl.querySelectorAll(".anim-bento");
+      if (tiles.length) {
+        tl.add(tiles, {
+          scale: [0.96, 1],
+          opacity: [0, 1],
+          duration: 420,
+          delay: window.anime.stagger(34, { from: "center", ease: "outQuad" })
+        }, 60);
       }
     }
 
