@@ -407,6 +407,67 @@
       }
     }
 
+    if (key === "reto") {
+      var retoCards = slideEl.querySelectorAll(".reto-card");
+      var retoBars = slideEl.querySelectorAll(".reto-accent-bar");
+      if (retoCards.length) {
+        trackLoop(
+          window.anime.animate(retoCards, {
+            translateY: [0, -6, 0],
+            duration: 9600,
+            ease: "inOutSine",
+            delay: window.anime.stagger(1800),
+            loop: true
+          })
+        );
+      }
+      if (retoBars.length) {
+        trackLoop(
+          window.anime.animate(retoBars, {
+            scaleX: [0.42, 1, 0.42],
+            opacity: [0.6, 1, 0.6],
+            duration: 11200,
+            ease: "inOutSine",
+            delay: window.anime.stagger(1800),
+            loop: true
+          })
+        );
+      }
+    }
+
+    if (key === "dinamica") {
+      var mesaCards = slideEl.querySelectorAll(".mesa-card");
+      var mesaDots = slideEl.querySelectorAll(".mesa-live-dot");
+      if (mesaCards.length) {
+        trackLoop(
+          window.anime.animate(mesaCards, {
+            translateY: [0, -4, 0],
+            borderColor: [
+              "rgba(250, 247, 233, 0.14)",
+              "rgba(76, 224, 179, 0.42)",
+              "rgba(250, 247, 233, 0.14)"
+            ],
+            duration: 11800,
+            ease: "inOutSine",
+            delay: window.anime.stagger(1100),
+            loop: true
+          })
+        );
+      }
+      if (mesaDots.length) {
+        trackLoop(
+          window.anime.animate(mesaDots, {
+            scale: [1, 1.45, 1],
+            opacity: [0.45, 1, 0.45],
+            duration: 7600,
+            ease: "inOutSine",
+            delay: window.anime.stagger(900),
+            loop: true
+          })
+        );
+      }
+    }
+
     trackAnim(tl);
     animateCountersIn(slideEl);
   }
